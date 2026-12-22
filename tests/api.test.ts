@@ -18,6 +18,7 @@ describe.each(targets)('%s', (_, url) => {
   const person = (name: string, answer = 'going', meal = 'No preference') => ({ name, answer, meal });
 
   test('a whole event, from group to score', async () => {
+    const start = (await raw('site', {}, 'site')).body.overview[0]; // the database may have been used before
     const { key } = await call('createClub', { name: 'Chess' }), { id } = await call('createEvent', night(), key), tokens: string[] = [];
     for (let i = 0; i < 20; i++) tokens.push((await call('rsvp', { id, ...person('P' + i, i < 16 ? 'going' : i < 19 ? 'maybe' : 'no', i % 4 ? 'No preference' : 'Vegetarian') })).token);
     let v = await call('event', { id }, key); expect(v.forecast.yes).toBe(16); expect(JSON.stringify(v)).not.toContain('token'); const before = v.forecast.mean;
@@ -34,7 +35,7 @@ describe.each(targets)('%s', (_, url) => {
     await fails('updateGuest', 409, { id, guest: v.guests[0].id, came: false }, key); v = await call('reopen', { id }, key); expect(v.score).toBeNull(); await call('close', { id }, key);
     v = await call('forget', { id }, key); expect(v.guests.every(g => /^Guest \d+$/.test(g.name))).toBe(true); await fails('me', 404, {}, tokens[0]);
     t += 48 * H; const next = await call('createEvent', night(), key); await call('addGuests', { id: next.id, guests: [person('Z')] }, key); expect((await call('event', { id: next.id }, key)).forecast.club.events).toBe(1);
-    const s = await raw('site', {}, 'site'); expect(s.body.overview[0]).toMatchObject({ groups: 1, closed_events: 1 }); await fails('site', 401, {}, 'nope');
+    const s = await raw('site', {}, 'site'); expect(s.body.overview[0]).toMatchObject({ groups: start.groups + 1, closed_events: start.closed_events + 1 }); await fails('site', 401, {}, 'nope');
   });
   test('past events and imported lists feed the forecast', async () => {
     const { key } = await call('createClub', { name: 'A' }), { id } = await call('createEvent', night(), key);
