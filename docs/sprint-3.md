@@ -100,4 +100,4 @@ One thing in "Doing" at a time. When the list reader broke, it took that spot an
 | Anything that reads messy input gets a set of examples it's never seen | [Done for lists](../tests/list-cases-fresh.json) |
 | Tests check what a page says, not only that it loads | Done for product health |
 | Look at every new screen before calling it finished | Added to how I work |
-| Get a real file from a real organizer | Top of the [backlog](backlog.md) |
+| Get a real file from a real organizer | Second in the [backlog](backlog.md) |
