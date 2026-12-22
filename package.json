@@ -1,4 +1,47 @@
-{ "name": "showcount", "version": "1.0.0", "private": true, "type": "module", "license": "MIT",
-  "description": "Turns RSVPs into a food order",
-  "engines": { "node": ">=22.13" },
-  "scripts": { "start": "node server/server.js", "test": "node --test test/*.test.js", "simulate": "node research/simulate.js", "demo": "node web/build-demo.js" } }
+{
+  "name": "showcount",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Tells you how much food to order when you don't know who'll show up",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --mode site",
+    "build": "vite build",
+    "build:site": "vite build --mode site --outDir ../dist-site",
+    "start": "node server/main.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "sample": "node scripts/make-sample.ts",
+    "simulate": "node scripts/simulate.ts",
+    "pictures": "node scripts/pictures.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fontsource/gabarito": "^5.3.1",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

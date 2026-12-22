@@ -1,11 +1,12 @@
-# One-click hosting on Render. The disk keeps the database between deploys and needs a paid plan.
+# Hosted version on Render: the app plus a Postgres database
 services:
   - type: web
     name: showcount
     runtime: docker
-    plan: starter
     healthCheckPath: /healthz
-    disk: { name: data, mountPath: /data, sizeGB: 1 }
     envVars:
+      - { key: DATABASE_URL, fromDatabase: { name: showcount-db, property: connectionString } }
       - { key: TRUST_PROXY, value: "1" }
       - { key: SITE_KEY, generateValue: true }
+databases:
+  - name: showcount-db

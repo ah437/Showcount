@@ -1,5 +1,6 @@
 node_modules/
-data/
 dist/
-*.db*
-__pycache__/
+dist-site/
+data/
+test-results/
+playwright-report/

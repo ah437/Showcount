@@ -1,0 +1,8 @@
+import { LOCAL } from '../api.ts';
+export const How = () => <div className="wrap narrow prose"><h1>How it gets to a number</h1>
+  <h2>It starts with other people’s events</h2><p>PheedLoop looked at check-ins from more than 1,070 events. At a typical free one, 28% of the people expected didn’t show. For small free events it was 37%, and about one free event in five lost more than half its crowd. That’s where a brand new group starts. <a href="https://web.pheedloop.com/blog/event-data-lab-report-5">Read their report</a></p>
+  <h2>Then it learns about yours</h2><p>Every event you add moves the forecast toward how your group behaves, and narrows the range. One weird night can’t throw it off much.</p>
+  <h2>It gives you a range on purpose</h2><p>“27 people” sounds smart and is wrong most nights. The range should catch the real number about 8 times in 10, and the Results page keeps score.</p>
+  <h2>You decide what a mistake costs</h2><p>Every catering guide says to add 10% or so, just in case. That’s a guess about how much you mind running out, made by someone selling food. The slider asks you instead, then finds the order that costs you least on average.</p>
+  <h2>What’s still a guess</h2><p>How often maybes come, or people who go quiet, or people who say yes twice. We picked starting numbers for those, and Results shows how they compare with your real ones. It doesn’t know about rain, exams or the game that’s on that night.</p>
+  <h2>What it keeps</h2><p>First names, answers, food choices and who came. {LOCAL ? 'All of it stays in this browser, so clearing your browser data deletes it.' : 'No email, phone number or account. You can erase the names once an event is over.'}</p></div>;
