@@ -30,4 +30,4 @@ Average cost of getting it wrong, with one hungry guest counted as three wasted 
 
 ## What it doesn't know
 
-Rain, exams, the big game, or that your best friend is bringing six people. It also treats a number you half remember like one you counted.
+Rain, exams, the big game, or that your best friend is bringing six people. It also treats a number you half remember like one you counted, [which turned out to be the better choice](decisions.md).

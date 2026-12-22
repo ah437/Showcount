@@ -52,7 +52,7 @@ erDiagram
   event ||--o{ activity : logs
 ```
 
-[`schema.sql`](../db/schema.sql) has the tables, and [`db/insights`](../db/insights) has the queries behind each chart. They're the same files the app loads, so "See the SQL" can't be out of date.
+[`schema.sql`](../db/schema.sql) has the tables, and [`db/insights`](../db/insights) has the queries behind each chart. [`db/site`](../db/site) has the ones that look across every group. They're the same files the app loads, so "See the SQL" can't be out of date.
 
 ## API
 
@@ -64,6 +64,9 @@ Built from [one list](../shared/routes.ts) that the server and the web app share
 | `GET` | `/api/club` | The group, its events and history |
 | `POST` | `/api/club/past-events` | Add a past event from memory |
 | `DELETE` | `/api/club/past-events/:id` | Remove one |
+| `PATCH` | `/api/club` | Turn early features on or off |
+| `GET` | `/api/club/backup` | Everything, as a file |
+| `POST` | `/api/club/backup` | Add a backup back in |
 | `GET` | `/api/club/insights` | Everything on the Results page |
 | `POST` | `/api/events` | Make an event |
 | `GET` | `/api/events/:id` | Event, guests, forecast and score |
@@ -76,6 +79,7 @@ Built from [one list](../shared/routes.ts) that the server and the web app share
 | `POST` | `/api/events/:id/walk-ins` | Add or remove a walk-in |
 | `POST` | `/api/events/:id/close` | Finish the event |
 | `DELETE` | `/api/events/:id/close` | Undo that |
+| `PUT` | `/api/events/:id/felt` | How the amount felt |
 | `DELETE` | `/api/events/:id/names` | Erase names |
 | `GET` | `/api/invites/:id` | What a guest sees first |
 | `POST` | `/api/invites/:id/rsvps` | Answer an invite |
@@ -91,8 +95,9 @@ Organizers send their private key as a bearer token, and guests send theirs. Onl
 |---|---|
 | `DATABASE_URL` | Your Postgres. Without it, data goes in `./data`, which is fine for trying it out |
 | `TRUST_PROXY=1` | When there's a proxy in front, so request limits see real addresses |
-| `SITE_KEY` | Turns on `/api/site` |
+| `SITE_KEY` | Turns on `/api/site`, and Product health for your own groups |
+| `ROLLOUT` | What percent of groups get a new feature, like `slider_hint=10`. [How that works](release.md) |
 
 [`render.yaml`](../render.yaml) sets up the app and a database on Render.
 
-**Known limits:** one server's worth of request limiting, backups are up to your database host, a lost organizer link can't be recovered, and the browser version's data stays on one device.
+**Known limits:** one server's worth of request limiting, backups are up to your database host, a lost organizer link can't be recovered, and the browser version's data stays on one device unless you move a backup.

@@ -2,33 +2,28 @@
 
 # Roadmap
 
-| Now: is this real? | Next: make it stick | Later: maybe |
-|---|---|---|
-| Six interviews | Reminders to answer the check | Pull guests straight from Luma |
-| Five usability tests | Export and back up your events | Several organizers in one group |
-| One real event | Give remembered events less weight | A page for sponsors |
-| Try real Luma and Partiful files | Replace my guesses with measured rates | Learn how much your crowd eats |
+Sorted by what should change for people, not by features. I've put dates on nothing past "now", because I'd be making them up.
 
-Everything in "Next" waits on "Now". If the interviews say wasted food isn't a real worry, most of this list is wrong.
+| | What should be true | How I'd know | Ideas for getting there |
+|---|---|---|---|
+| **Now** | I know this is a real problem | Four of six people bring up food waste or running out before I do | Six conversations, five usability tests |
+| | The forecast holds up on a real night | Closer than the organizer's own guess, twice in three events | One small event, then two more |
+| **Next** | People trust the number enough to use it | 7 in 10 orders go in as suggested | Slider hint, better words around the range |
+| | Coming back is worth it | Half of groups run a second event within 60 days | Tighter ranges from measured rates |
+| **Later** | More guests answer | 6 in 10 answer before the deadline | Reminders, a better question |
+| | Clubs run it together | Someone other than the person who made it closes an event | Two organizers |
 
-## How I sorted it
+Everything in "Next" waits on "Now". If the conversations say this isn't a real worry, most of this list is wrong, and I'd rather find out in three weeks than three months.
 
-Reach is groups out of 10. Effort is days. Score is reach × impact × confidence ÷ effort. These are my estimates, so I use the score to start an argument, not to end one.
+What I'm building, in order, is in the [backlog](backlog.md).
 
-| | Reach | Impact | Sure? | Effort | Score | |
-|---|---:|---:|---:|---:|---:|---|
-| "How bad is running out?" slider | 10 | 2 | 60% | 0.5 | 24.0 | Built |
-| Past events from memory | 9 | 3 | 80% | 1 | 21.6 | Built |
-| Door list | 7 | 2 | 90% | 1 | 12.6 | Built |
-| Quick count as the front page | 10 | 3 | 80% | 2 | 12.0 | Built |
-| Message for the restaurant | 8 | 1 | 70% | 0.5 | 11.2 | Built |
-| Bring your own list | 7 | 3 | 70% | 2 | 7.4 | Built |
-| "Still coming?" check | 6 | 2 | 50% | 1.5 | 4.0 | Built |
-| Results page | 5 | 2 | 80% | 2 | 4.0 | Built |
-| Export and back up | 5 | 2 | 70% | 1 | 7.0 | Next |
-| Reminders | 6 | 2 | 60% | 4 | 1.8 | Next, if few people answer |
-| Direct Luma connection | 3 | 2 | 50% | 5 | 0.6 | Later. The file already works |
-| Refundable deposits | 3 | 2 | 40% | 5 | 0.5 | No. [Why](decisions.md) |
-| Weather in the forecast | 10 | 0.5 | 20% | 3 | 0.3 | No. I've no data that says it helps |
+## What could go wrong
 
-Two I'd overrule. The results page scores low, but without it nobody has a reason to trust the forecast. Backup scores higher than some things I built first, and that's fair: I should've done it sooner.
+| | How likely | How bad | What I'm doing about it |
+|---|---|---|---|
+| Nobody minds the waste enough | Could be | Ends the project | Ask first, build later |
+| Someone goes hungry because of the number | Will happen | Bad | The odds are on screen before you lock it. It never says "certain" |
+| My starting guesses are off | Likely | Medium | Wide ranges at first. The Results page plots my guesses next to what really happened |
+| Nights are wilder than I think | Could be | Medium | [Tested it](forecast.md#does-it-work). It gets too sure of itself. Real events will show how much |
+| Luma or Partiful add this | Could be | Bad | Work with any list. They'd only ever know their own events |
+| A food choice hints at someone's religion | Likely | Medium | "No preference" is the default, names can be erased, backups leave out guest links |

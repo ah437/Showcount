@@ -18,7 +18,38 @@ More events, more RSVPs and more visits can all go up while the advice stays bad
 | **Suggested orders taken as they are** | No target | Do people believe it? If they always add two pizzas, the slider is starting too low |
 | **Groups back within 60 days** | Half | Was it worth it the second time? |
 
-The targets are where I'd start, not industry numbers. Coming back is measured in months because clubs don't meet every day, so daily or weekly actives would say nothing.
+The targets are where I'd start, not industry numbers.
+
+## Seeing it
+
+There's a **Product health** page for this, linked at the bottom of the app. In the browser version it shows 80 groups I made up, so there's something to look at. On a hosted one it shows your own.
+
+<img src="images/health.gif" alt="The product health page: the main number, how far new groups get, and which groups come back, using made-up groups" width="100%">
+
+**How I'd read it.** These are the made-up numbers, but this is the thinking.
+
+| What it shows | What I'd do |
+|---|---|
+| 126 of 143 orders beat feeding every yes, and 20 ran short | Fine. That's 14% short, and I'd stop at 25% |
+| 80 groups start, 65 lock an order, 34 do it again | The big drop is after the first score, at 62. So I'd work on the reason to return, not the sign-up |
+| With the slider at 3 to 5, "too much" beats "too little" 32 to 12 | The slider might start too high. That's the reason the [hint](sprint-3.md) exists |
+
+### Getting started
+
+A group is up and running once it's **locked an order and said how many came**. Making an event isn't enough, because nothing's been learned until there's a real turnout to compare.
+
+### Coming back
+
+Groups are lined up by the month of their first event, and then I look at who ran another one or two or three months later. Clubs don't meet every day, so months are the honest unit.
+
+## What I don't track
+
+| | Why not |
+|---|---|
+| **Daily or monthly active users** | A club that orders well once a month is a perfect customer. Opening the app daily would mean something's wrong |
+| **NPS, "would you recommend us?"** | "How did the amount feel?" is about something that just happened, and I can act on it |
+| **Cost to win a customer, lifetime value** | Nobody pays. Filling those in would be fiction |
+| **Time in the app** | Less is better |
 
 Things get recorded when they happen: group made, event made, guests added, RSVP, check sent, answer given, order locked, person checked in, event closed. No devices, no locations, no tracking across sites. The browser version records to your own browser only, so for that one I'll never know.
 
