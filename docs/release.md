@@ -49,6 +49,7 @@ I wouldn't buy ads. If five clubs don't come back, a thousand visitors won't hel
 
 - [ ] Tests pass on a real Postgres server, on a computer and a phone
 - [ ] I've clicked through a whole event myself
+- [ ] The version before this one still starts on the new database
 - [ ] A backup from the last version still opens in this one
 - [ ] Anything that changes an order is behind a flag
 - [ ] I know what number I'm watching, and what would make me undo it

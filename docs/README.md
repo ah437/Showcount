@@ -12,6 +12,7 @@ Short notes on what I decided and why. Start with whichever question you've got.
 | Why does it look like this? | [Design](design.md) |
 | How will I know it works? | [Metrics](metrics.md) |
 | How does it get to people? | [Release](release.md) |
+| What happens when it breaks? | [Running it](running-it.md) |
 | What did I get wrong? | [Decisions](decisions.md) |
 | How does the forecast work? | [Forecast](forecast.md) |
 | How's it built? | [Architecture](architecture.md) |

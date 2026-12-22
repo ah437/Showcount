@@ -36,6 +36,9 @@ CREATE TABLE IF NOT EXISTS activity (
 -- Added after the first release, so databases that already exist catch up
 ALTER TABLE event ADD COLUMN IF NOT EXISTS felt text CHECK (felt IN ('too little', 'about right', 'too much')); -- how the amount felt to the organizer
 ALTER TABLE club ADD COLUMN IF NOT EXISTS early boolean NOT NULL DEFAULT false; -- asked to try new things first
+ALTER TABLE activity ADD COLUMN IF NOT EXISTS n bigint GENERATED ALWAYS AS IDENTITY;
+ALTER TABLE activity ADD COLUMN IF NOT EXISTS sent_at timestamptz; -- when it went to Amplitude, if that's turned on
+CREATE INDEX IF NOT EXISTS activity_unsent ON activity (n) WHERE sent_at IS NULL;
 CREATE INDEX IF NOT EXISTS event_by_club ON event (club_id);
 CREATE INDEX IF NOT EXISTS guest_by_event ON guest (event_id);
 CREATE INDEX IF NOT EXISTS activity_by_event ON activity (event_id, name);

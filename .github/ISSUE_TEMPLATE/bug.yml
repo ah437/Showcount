@@ -1,0 +1,15 @@
+name: Something's broken
+description: It did the wrong thing, or nothing at all
+labels: [bug, needs triage]
+body:
+  - type: textarea
+    attributes: { label: What happened?, description: "And what did you expect? Please leave out guests' real names." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How can I make it happen?, placeholder: "1. Pasted this list...\n2. Tapped..." }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: How bad is it?, options: ["Someone could go hungry, or data was lost", "I couldn't finish what I was doing", "Annoying, but I got there", "It just looks wrong"] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Where?, placeholder: "The website on an iPhone, or my own server" }

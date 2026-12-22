@@ -29,3 +29,23 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker compose up --build --detach && curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/healthz && curl -fsS http://localhost:8080/ | grep -q Showcount
+  reports:
+    runs-on: ubuntu-24.04
+    env: { METABASE_EMAIL: ci@example.com, METABASE_PASSWORD: only-for-this-run-7, REPORTS_TITLE: "Showcount (invented groups)" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: docker compose --profile reports up --build --detach
+      - name: Fill it with invented groups
+        run: docker compose exec -T db psql -q -U showcount -v ON_ERROR_STOP=1 < db/simulated-groups.sql
+      - name: The reporting login can't see guests
+        run: "! docker compose exec -T -e PGPASSWORD=reports db psql -h localhost -U reports showcount -c 'SELECT name FROM guest LIMIT 1'"
+      - name: Build the dashboard and run every question on it
+        run: curl --retry 60 --retry-all-errors --retry-delay 3 -fsS http://localhost:3000/api/health && npm run reports
+      - run: npx playwright install --with-deps chromium && node scripts/reports-picture.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: dashboard, path: dashboard.png }
+      - if: failure()
+        run: docker compose --profile reports logs --tail 60

@@ -84,6 +84,7 @@ The code's half of it. The other half is what I left out, and why. These are the
 | [One feature, start to finish](docs/prd-guest-lists.md) | What reading a messy list has to do, and how often it gets it right |
 | [What I'm still guessing](docs/discovery.md) | Who it's for, what has to be true, and what I'll ask people |
 | [One number that matters](docs/metrics.md) | And why I don't count daily users |
+| [When it breaks](docs/running-it.md) | What I've practised, including the rollback that didn't work |
 | [Getting it to people](docs/release.md) | One club, then five, then everyone. New features go out to 10% first |
 
 ## How it's built
@@ -98,6 +99,8 @@ npm run dev                      # the browser version
 npm run build && npm start       # the hosted version, on localhost:8080
 npm test
 ```
+
+If you host it, there's an optional reporting dashboard (**Metabase**) and optional analytics (**Amplitude**), and neither one sees a guest's name.
 
 More on [the stack and why](docs/architecture.md), and [how the forecast works](docs/forecast.md).
 

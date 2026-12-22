@@ -7,15 +7,20 @@ In order, top first. An item moves up when I learn something, not because it's b
 | | What | Why it's here | Size | Ready? |
 |---:|---|---|---|---|
 | 1 | Six conversations | Everything below is a guess until then | 3 days | Yes |
-| 2 | Try real Luma and Partiful files | Could break the most useful feature | Half a day | Need a file |
-| 3 | One real event | First honest test of the forecast | 2 days | After 1 |
-| 4 | Turn the slider hint on for 10% of groups | It's built, and [the plan's written](release.md) | Half a day | Need groups |
-| 5 | Fix an unread line right in the list box | Eight of 25 fresh lines need a hand | 1 day | After watching people |
-| 6 | Reminders to answer the check | Silence is the least useful answer | 4 days | Only if few people answer |
-| 7 | Swap my guessed rates for measured ones | Maybe, silent and dropped out are all guesses | 2 days | Need about 100 of each |
-| 8 | Two organizers on one group | Someone will ask | 3 days | Not until someone does |
+| 2 | Switch the website on | [Holds up three other things](running-it.md#what-depends-on-what) | Minutes | Yes |
+| 3 | Try real Luma and Partiful files | Could break the most useful feature | Half a day | Need a file |
+| 4 | One real event | First honest test of the forecast | 2 days | After 1 to 3 |
+| 5 | Turn the slider hint on for 10% of groups | It's built, and [the plan's written](release.md) | Half a day | Need groups |
+| 6 | Fix an unread line right in the list box | Eight of 25 fresh lines need a hand | 1 day | After watching people |
+| 7 | Reminders to answer the check | Silence is the least useful answer | 4 days | Only if few people answer |
+| 8 | Swap my guessed rates for measured ones | Maybe, silent and dropped out are all guesses | 2 days | Need about 100 of each |
+| 9 | Two organizers on one group | Someone will ask | 3 days | Not until someone does |
 
 Items near the top are small and clear. Items near the bottom are vague on purpose, because I'd only be wrong in more detail.
+
+The ones that are ready are [tickets](https://github.com/ah437/Showcount/issues), with what done looks like on each. Bugs [have their own queue](running-it.md#when-something-breaks). There's a [file for Jira](../planning/jira-import.csv) too, with the same tickets grouped under three epics.
+
+**Next sprint, 11 to 22 January:** find out if anyone minds. Six conversations, five people trying it, one real guest file, the website on, and the "sounds good" bug. 14 points. It's my first sprint with points, so I'll find out if that's too many.
 
 ## How I compare ideas
 

@@ -1,0 +1,81 @@
+Work item ID,Work type,Parent,Summary,Description,Priority,Story points,Labels,Labels,Labels,Labels
+1,Epic,,Find out if this is a real problem,Six conversations and one real event. Everything else waits on this.,High,,,,,
+2,Epic,,Lists people can trust,"Nobody who said no gets a pizza, and nobody has to retype a list.",High,,,,,
+3,Epic,,Safe to run for other people,Someone else can run this without losing data or finding out about problems from users.,Medium,,,,,
+10,Story,1,Talk to six people who order food for free events,"As the person building this, I want to hear how people pick a number today, so I'm not solving something nobody minds.
+
+Done when:
+- Six people, none of them close friends, 15 minutes each
+- Each one's yeses, order and turnout are written down for a real event
+- The table in docs/discovery.md is filled in, in their words
+- I've decided: carry on, change it, or stop",Highest,5,research,sprint-4,,
+11,Story,1,Watch five people use the first screen,"As the person building this, I want to see where people get stuck, so I fix what matters.
+
+Done when:
+- Five people try the five tasks in docs/discovery.md on a phone, without help
+- Anything that trips two of them has its own ticket
+
+Waits on: the website being switched on",High,3,research,sprint-4,,
+12,Story,1,Use it at one real event,"As an organizer, I want an order I trust for a real night.
+
+Done when:
+- The organizer writes down their own number first
+- The range, the order, what they bought and who came are in docs/discovery.md
+- Guests were told what's kept
+
+Waits on: the six conversations",High,5,research,,,
+13,Task,1,Switch the website on,"Settings > Pages > Source: GitHub Actions, then run the Website workflow.
+
+Done when:
+- The link in the README opens on a phone that isn't mine
+
+Blocks: watching five people",Highest,1,ops,sprint-4,,
+20,Task,2,Try a real Luma file and a real Partiful file,"The column names came from help pages. I've never seen a real one.
+
+Done when:
+- One real export from each, with names removed, is a test
+- Names, answers and check-ins come in right, or there's a bug ticket
+
+Waits on: someone sharing a file",High,2,lists,sprint-4,,
+21,Bug,2,"""Sounds good"" and ""on my way"" come in as maybes","Eight of 25 lines the list reader hadn't seen go in as maybes and need a hand. It says so on screen, and none of them turn into a wrong yes.
+
+To see it: npm run eval:lists
+
+Done when:
+- These eight read correctly
+- A NEW set of 25 lines, written after the fix, scores at least 20
+- Still zero people counted as a yes who weren't",Medium,3,bug,lists,P3,sprint-4
+22,Story,2,Fix an unread line right where it is,"As an organizer, I can fix a line it couldn't read without hunting for that person later.
+
+Done when:
+- Each unread line has Yes, Maybe and No beside it
+- It works by keyboard and on a phone
+
+Waits on: watching five people, in case they'd rather do it another way",Medium,3,lists,,,
+30,Task,3,Practise getting the data back,"Nobody has restored a backup of the hosted database on Render yet. Until someone has, it's a hope and not a backup.
+
+Done when:
+- A copy is restored into an empty database and the app opens on it
+- How long it took is in docs/running-it.md
+
+Blocks: inviting five clubs",High,2,ops,,,
+31,Bug,3,Lose your organizer link and you've lost your group,"On the hosted version the private link is the only way in, and only a hash of it is kept. If someone loses it, I can't get them back in.
+
+Done when:
+- There's a way back that doesn't need an email address, or a written reason to start asking for one
+
+Blocks: inviting five clubs",High,5,bug,P2,,
+32,Task,3,Get told when it goes down,"Point an uptime checker at /healthz.
+
+Done when:
+- Turning the app off sends me a message within five minutes",Medium,1,ops,,,
+33,Task,3,Remove the slider hint flag,"By 30 April 2027, whichever way the rollout goes.
+
+Done when:
+- The flag is gone from shared/flags.ts, and there's one path left to test
+
+Waits on: the rollout in docs/release.md",Low,1,tidy,,,
+34,Bug,3,Two copies of the server would each count requests separately,"Request limits live in memory. With one server that's fine. With two, everyone gets double.
+
+Done when:
+- Limits are shared, or there's still only one server and this is closed",Low,3,bug,P4,,

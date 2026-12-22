@@ -19,6 +19,8 @@
     "sample": "node scripts/make-sample.ts",
     "eval:lists": "node scripts/eval-lists.ts",
     "simulate": "node scripts/simulate.ts",
+    "reports": "node scripts/reports.ts",
+    "speed": "node scripts/speed.ts",
     "pictures": "node scripts/pictures.ts"
   },
   "dependencies": {

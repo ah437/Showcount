@@ -1,0 +1,10 @@
+name: I wish it did this
+description: Tell me about the night, not the feature
+labels: [idea, needs triage]
+body:
+  - type: textarea
+    attributes: { label: What were you trying to do?, placeholder: "I had 60 yeses and two restaurants..." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What did you do instead? }
+    validations: { required: true }

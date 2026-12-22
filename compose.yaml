@@ -5,9 +5,25 @@ services:
     ports: ["8080:8080"]
     environment: { DATABASE_URL: "postgres://showcount:showcount@db/showcount" }
     depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"], interval: 3s, retries: 20 }
   db:
     image: postgres:17-alpine
     environment: { POSTGRES_USER: showcount, POSTGRES_PASSWORD: showcount }
     volumes: ["db:/var/lib/postgresql/data"]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U showcount"], interval: 2s, retries: 20 }
-volumes: { db: {} }
+  # Reports, only if you ask for them: docker compose --profile reports up --build, then npm run reports
+  report-access:
+    profiles: [reports]
+    image: postgres:17-alpine
+    environment: { PGPASSWORD: showcount }
+    volumes: ["./db/reports.sql:/reports.sql:ro"]
+    command: psql -h db -U showcount -v ON_ERROR_STOP=1 -v password=${REPORTS_PASSWORD:-reports} -f /reports.sql
+    depends_on: { app: { condition: service_healthy } }
+  metabase:
+    profiles: [reports]
+    image: metabase/metabase:v0.63.19
+    ports: ["3000:3000"]
+    environment: { MB_DB_FILE: /data/metabase.db, MB_ANON_TRACKING_ENABLED: "false" }
+    volumes: ["metabase:/data"]
+    depends_on: { report-access: { condition: service_completed_successfully } }
+volumes: { db: {}, metabase: {} }

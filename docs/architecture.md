@@ -37,9 +37,22 @@ The forecast has to run in two places: in the browser, so the slider feels insta
 | **PostgreSQL** | The scoring is a query, so it lives next to the data |
 | **[PGlite](https://pglite.dev)** | Actual Postgres, compiled for the browser. It also means the tests need no setup |
 | **Vitest, Playwright, axe** | Rules, then real clicks, then accessibility |
+| **Metabase** (optional) | Questions I didn't think of in advance, through a login that can't see names. [Set-up](running-it.md#metabase) |
+| **Amplitude** (optional) | Where people get stuck, once there are enough of them. [What it's sent](running-it.md#amplitude) |
 | **GitHub Actions, Docker** | Every push runs the lot against a real Postgres server, and builds the image |
 
-**What I left out:** GraphQL (one client, simple questions), Redis (nothing's slow), an AI or vector anything ([why](decisions.md)), and an outside analytics tool. Mixpanel or Amplitude would be quicker to start with, but the main number needs the organizer's own slider and the door count, and that's a join I'd rather own. It'd be worth another look once there's enough traffic to have funnels I can't guess.
+**What I left out**
+
+| | Why not | When I'd add it |
+|---|---|---|
+| **Kubernetes** | One app and one database. It'd take more looking after than the thing it's looking after | Several services, or more than one server |
+| **GraphQL** | One client asking simple questions | Other people building on the API |
+| **MongoDB** | Scores come from joining orders, guests and events. That's what Postgres is for | I don't think I would |
+| **Stripe** | [Nothing's for sale](product.md#would-anyone-pay) | Someone asks how to pay |
+| **Auth0, or any sign-in** | No account is half the point | Two people need to run one group |
+| **FullStory, or any screen recording** | It would record people's guest lists | Never here. I'd sit next to someone instead |
+| **AI monitoring** | There's no AI in it | If an AI list reader [beats the bar](prd-guest-lists.md#should-ai-do-this) |
+| **Redis** | Nothing's slow | A second server, to share request limits |
 
 ## Data
 
@@ -96,6 +109,7 @@ Organizers send their private key as a bearer token, and guests send theirs. Onl
 | `DATABASE_URL` | Your Postgres. Without it, data goes in `./data`, which is fine for trying it out |
 | `TRUST_PROXY=1` | When there's a proxy in front, so request limits see real addresses |
 | `SITE_KEY` | Turns on `/api/site`, and Product health for your own groups |
+| `AMPLITUDE_KEY` | Sends events with no names to Amplitude. Off by default. `AMPLITUDE_URL` switches to their EU servers |
 | `ROLLOUT` | What percent of groups get a new feature, like `slider_hint=10`. [How that works](release.md) |
 
 [`render.yaml`](../render.yaml) sets up the app and a database on Render.

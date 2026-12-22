@@ -51,7 +51,7 @@ Groups are lined up by the month of their first event, and then I look at who ra
 | **Cost to win a customer, lifetime value** | Nobody pays. Filling those in would be fiction |
 | **Time in the app** | Less is better |
 
-Things get recorded when they happen: group made, event made, guests added, RSVP, check sent, answer given, order locked, person checked in, event closed. No devices, no locations, no tracking across sites. The browser version records to your own browser only, so for that one I'll never know.
+Things get recorded when they happen: group made, event made, guests added, RSVP, check sent, answer given, order locked, person checked in, event closed. No devices, no locations, no tracking across sites. If you host it, you can [send those to Amplitude or look at them in Metabase](running-it.md#seeing-whats-going-on), without names. The browser version records to your own browser only, so for that one I'll never know.
 
 ## The A/B test
 
