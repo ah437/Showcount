@@ -1,0 +1,11 @@
+# One-click hosting on Render. The disk keeps the database between deploys and needs a paid plan.
+services:
+  - type: web
+    name: showcount
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: SITE_KEY, generateValue: true }

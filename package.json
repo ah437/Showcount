@@ -1,0 +1,4 @@
+{ "name": "showcount", "version": "1.0.0", "private": true, "type": "module", "license": "MIT",
+  "description": "Turns RSVPs into a food order",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server/server.js", "test": "node --test test/*.test.js", "simulate": "node research/simulate.js", "demo": "node web/build-demo.js" } }
