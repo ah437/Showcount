@@ -86,9 +86,7 @@ Three tools, three different questions.
 
 ### Metabase
 
-<img src="images/metabase.png" alt="A Metabase dashboard with the main number, events that ran short, a monthly trend, how far new groups get and how the amount felt, all from made-up groups" width="100%">
-
-<sub>Built by the same script you'd run, with 80 made-up groups in it.</sub>
+Six charts: the main number, events that ran short, turnouts inside the range, the trend by month, how far new groups get, and how the amount felt. There's a picture of it, filled with 80 made-up groups, attached to each [test run](https://github.com/ah437/Showcount/actions/workflows/ci.yml) as "dashboard".
 
 ```bash
 docker compose --profile reports up --build
