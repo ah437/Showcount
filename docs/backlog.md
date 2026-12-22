@@ -7,7 +7,7 @@ In order, top first. An item moves up when I learn something, not because it's b
 | | What | Why it's here | Size | Ready? |
 |---:|---|---|---|---|
 | 1 | Six conversations | Everything below is a guess until then | 3 days | Yes |
-| 2 | Switch the website on | [Holds up three other things](running-it.md#what-depends-on-what) | Minutes | Yes |
+| 2 | Switch the website on | [Nobody can try it until then](running-it.md#what-depends-on-what) | Minutes | Yes |
 | 3 | Try real Luma and Partiful files | Could break the most useful feature | Half a day | Need a file |
 | 4 | One real event | First honest test of the forecast | 2 days | After 1 to 3 |
 | 5 | Turn the slider hint on for 10% of groups | It's built, and [the plan's written](release.md) | Half a day | Need groups |

@@ -35,7 +35,7 @@ flowchart LR
   class T,E,C,H path
 ```
 
-Dark is the longest path. If the conversations slip a week, everything after them does too. Switching the website on takes five minutes and holds up three things, so it goes first.
+Dark is the longest path. If the conversations slip a week, everything after them does too. Switching the website on takes five minutes and people can't try the app until it's done, so it goes first.
 
 **Depends on someone else:** a person willing to share a guest list, a club with an event in January, and Luma and Partiful not changing their files.
 
