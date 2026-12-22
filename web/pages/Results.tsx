@@ -2,7 +2,7 @@ import type { Api, Insights } from '../../shared/service.ts';
 import { RATES } from '../../shared/model.ts';
 import { hasGroup } from '../api.ts';
 import { Loader, many, money, Problem, useLoad } from '../ui.tsx';
-const Sql = ({ code }: { code: string }) => <details className="sql"><summary>See the SQL</summary><pre tabIndex={0}><code>{code.trim()}</code></pre></details>;
+export const Sql = ({ code }: { code: string }) => <details className="sql"><summary>See the SQL</summary><pre tabIndex={0}><code>{code.trim()}</code></pre></details>;
 const points = (x: number) => { const n = Math.round(100 * x); return n > 0 ? '+' + n : String(n); };
 const ASK = { A: 'Are you still coming?', B: 'Should we order you a plate?' };
 

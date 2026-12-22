@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { RATES, goingRate, learn, turnout, bestOrder, PAST, type Group } from './model.ts';
 import { compare, sampleSize, splitCheck } from './stats.ts';
 import { MEALS } from './order.ts';
+import { isOn, sliderHint, type Felt, type Rollout } from './flags.ts';
 
 export type Db = { query(sql: string, params?: unknown[]): Promise<{ rows: any[] }> };
 export class Problem extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } }
@@ -12,26 +13,36 @@ export const PLANNED = sampleSize(0.5, 0.65); // people per question before the 
 export const ANSWERS = ['going', 'maybe', 'no'] as const;
 type Answer = (typeof ANSWERS)[number];
 export type Event = { id: string; name: string; place: string; starts_at: number; order_by: number; food: string; feeds: number; price_cents: number; regret: number; walk_ins: number; check_sent_at: number | null;
-  ordered_at: number | null; ordered_packs: number | null; suggested_packs: number | null; forecast_low: number | null; forecast_high: number | null; closed_at: number | null; walked_in: number; club_id: string };
+  ordered_at: number | null; ordered_packs: number | null; suggested_packs: number | null; forecast_low: number | null; forecast_high: number | null; closed_at: number | null; walked_in: number; club_id: string; felt: Felt | null };
 export type Guest = { id: string; event_id: string; name: string; answer: Answer; meal: string; version: 'A' | 'B' | null; check_answer: 'yes' | 'no' | null; came: boolean };
 export type Past = { id: string; name: string; yes: number; maybe: number; came: number };
-export type Score = { event_id: string; name: string; starts_at: number; yes: number; came: number; plates: number; extra: number; short: number; beat_usual: boolean; in_range: boolean; forecast_low: number; forecast_high: number; saved_cents: number };
+export type Score = { event_id: string; name: string; starts_at: number; yes: number; came: number; plates: number; extra: number; short: number; beat_usual: boolean; in_range: boolean; forecast_low: number; forecast_high: number; saved_cents: number; felt: Felt | null };
 
 const text = (max: number, what: string) => z.string(`Add ${what}.`).trim().min(1, `Add ${what}.`).max(max, `Keep ${what} under ${max} characters.`);
 const whole = (lo: number, hi: number, what: string) => z.coerce.number(`${what} has to be a number.`).int(`${what} has to be a whole number.`).min(lo, `${what} has to be at least ${lo}.`).max(hi, `${what} can't be more than ${hi}.`);
 const food = { food: text(40, 'what you’re ordering'), feeds: whole(1, 100, 'People each one feeds'), price_cents: whole(0, 1_000_000, 'Price'), regret: whole(1, 20, 'The slider'), walk_ins: whole(0, 200, 'Walk-ins') };
 const person = { name: text(60, 'a name'), answer: z.enum(ANSWERS, 'Pick yes, maybe or no.'), meal: z.enum(MEALS, 'Pick a meal option.') };
 const read = <T extends z.ZodType>(schema: T, a: unknown): z.infer<T> => { const r = schema.safeParse(a ?? {}); if (!r.success) throw new Problem(400, r.error.issues[0].message); return r.data; };
+// A backup file. Guests' private links are left out on purpose: the file might get emailed around.
+const date = z.number().nullable(), int = z.number().int().nullable();
+const BACKUP = z.object({
+  showcount: z.literal(1, 'That isn’t a Showcount backup.'), name: text(60, 'a name'),
+  past: z.array(z.object({ name: z.string().max(80), said_yes: z.number().int().min(1).max(500), said_maybe: z.number().int().min(0).max(500), came: z.number().int().min(0).max(1000) })).max(500),
+  events: z.array(z.object({ name: z.string().max(80), place: z.string().max(80), starts_at: z.number(), order_by: z.number(), food: z.string().max(40), feeds: z.number().int().min(1).max(100), price_cents: z.number().int().min(0), regret: z.number().int().min(1).max(20), walk_ins: z.number().int().min(0).max(200),
+    check_sent_at: date, ordered_at: date, ordered_packs: int, suggested_packs: int, forecast_low: int, forecast_mid: int, forecast_high: int, closed_at: date, walked_in: z.number().int().min(0), felt: z.enum(['too little', 'about right', 'too much']).nullable(),
+    guests: z.array(z.object({ name: z.string().max(60), answer: z.enum(ANSWERS), meal: z.enum(MEALS), version: z.enum(['A', 'B']).nullable(), check_answer: z.enum(['yes', 'no']).nullable(), came: z.boolean() })).max(500) })).max(500),
+}, 'That isn’t a Showcount backup.');
 const S = {
   club: z.object({ name: text(60, 'a name for your group') }),
   past: z.object({ name: text(80, 'a name').default('Past event'), yes: whole(1, 500, 'Yeses'), maybe: whole(0, 500, 'Maybes').default(0), came: whole(0, 1000, 'People who came') }),
   event: z.object({ name: text(80, 'an event name'), place: text(80, 'a place'), starts_at: z.coerce.number('Pick a start time.'), order_by: z.coerce.number('Pick an order deadline.'), ...food }),
   food: z.object(food).partial(), guests: z.object({ guests: z.array(z.object({ ...person, came: z.boolean().default(false) })).min(1, 'There’s nobody on that list.').max(500, 'That’s more than 500 people.') }),
+  felt: z.object({ felt: z.enum(['too little', 'about right', 'too much'], 'Pick one.') }), early: z.object({ early: z.boolean('Pick on or off.') }), backup: BACKUP,
   rsvp: z.object(person), packs: z.object({ packs: whole(0, 1000, 'The order') }), guest: z.object({ came: z.boolean(), answer: person.answer, check_answer: z.enum(['yes', 'no']) }).partial(),
 };
 
-export type Options = { db: Db; insights: Record<string, string>; site?: Record<string, string>; now?: () => number; newId: (n: number) => string; hash: (s: string) => string | Promise<string> };
-export function makeService({ db, insights, site = {}, now = Date.now, newId, hash }: Options) {
+export type Options = { db: Db; insights: Record<string, string>; site?: Record<string, string>; rollout?: Rollout; now?: () => number; newId: (n: number) => string; hash: (s: string) => string | Promise<string> };
+export function makeService({ db, insights, site = {}, rollout = {}, now = Date.now, newId, hash }: Options) {
   const ms = (r: any) => { if (r) for (const k in r) if (r[k] instanceof Date) r[k] = +r[k]; return r; };
   const all = async (sql: string, p: unknown[] = []) => (await db.query(sql, p)).rows.map(ms);
   const one = async (sql: string, p: unknown[] = []) => (await all(sql, p))[0];
@@ -39,7 +50,7 @@ export function makeService({ db, insights, site = {}, now = Date.now, newId, ha
   const insert = (table: string, row: object) => { const k = Object.keys(row); return db.query(`INSERT INTO ${table} (${k}) VALUES (${k.map((_, i) => '$' + (i + 1))})`, Object.values(row)); };
   const track = (name: string, club: string, event: string | null = null, guest: string | null = null) => insert('activity', { at: at(), name, club_id: club, event_id: event, guest_id: guest });
 
-  const club = async (key?: string) => { const c = key && await one('SELECT id, name, sample FROM club WHERE key_hash = $1', [await hash(key)]); if (!c) throw new Problem(401, 'This organizer link isn’t valid.'); return c as { id: string; name: string; sample: boolean }; };
+  const club = async (key?: string) => { const c = key && await one('SELECT id, name, sample, early FROM club WHERE key_hash = $1', [await hash(key)]); if (!c) throw new Problem(401, 'This organizer link isn’t valid.'); return c as { id: string; name: string; sample: boolean; early: boolean }; };
   const own = async (key: string | undefined, id: string): Promise<Event> => { const c = await club(key), e = await one('SELECT * FROM event WHERE id = $1 AND club_id = $2', [id, c.id]); if (!e) throw new Problem(404, 'We couldn’t find that event.'); return e; };
   const guestsOf = (id: string): Promise<Guest[]> => all('SELECT id, event_id, name, answer, meal, version, check_answer, came FROM guest WHERE event_id = $1 ORDER BY created_at, name, id', [id]);
   const pastOf = (id: string): Promise<Past[]> => all('SELECT id, name, said_yes AS yes, said_maybe AS maybe, came FROM past_event WHERE club_id = $1 ORDER BY created_at, id', [id]);
@@ -62,8 +73,12 @@ export function makeService({ db, insights, site = {}, now = Date.now, newId, ha
     const meals: Record<string, number> = {}; guests.forEach(g => { if (g.answer !== 'no') meals[g.meal] = (meals[g.meal] ?? 0) + 1; });
     return { ...t, groups, club: group, meals, best: bestOrder(t.pmf, e), yes: guests.filter(g => g.answer === 'going').length, maybe: guests.filter(g => g.answer === 'maybe').length };
   }
+  async function hint(e: Event) { // only for groups that have the flag
+    const c = await one('SELECT id, early FROM club WHERE id = $1', [e.club_id]); if (e.ordered_at || !isOn('slider_hint', c, rollout)) return null;
+    const rated = await all('SELECT felt, regret FROM event WHERE club_id = $1 AND closed_at IS NOT NULL AND felt IS NOT NULL ORDER BY starts_at', [e.club_id]); return sliderHint(rated.map(r => r.felt), e.regret, rated.at(-1)?.regret);
+  }
   const score = (id: string): Promise<Score | undefined> => one('SELECT * FROM event_score WHERE event_id = $1', [id]);
-  async function view(id: string) { const event: Event = await one('SELECT * FROM event WHERE id = $1', [id]), guests = await guestsOf(id); return { event, guests: guests.map(g => ({ ...g, status: status(g) })), forecast: await forecast(event, guests), score: (await score(id)) ?? null }; }
+  async function view(id: string) { const event: Event = await one('SELECT * FROM event WHERE id = $1', [id]), guests = await guestsOf(id); return { event, guests: guests.map(g => ({ ...g, status: status(g) })), forecast: await forecast(event, guests), score: (await score(id)) ?? null, hint: await hint(event) }; }
   const open = (e: Event) => !e.ordered_at && !e.closed_at && now() < e.order_by;
   const card = (e: Event) => ({ id: e.id, name: e.name, place: e.place, starts_at: e.starts_at, order_by: e.order_by, open: open(e) });
   const guestBy = async (token?: string) => { const g = token && await one('SELECT * FROM guest WHERE token_hash = $1', [await hash(token)]); if (!g) throw new Problem(404, 'This link isn’t valid any more.'); return [g as Guest, await one('SELECT * FROM event WHERE id = $1', [g.event_id]) as Event] as const; };
@@ -75,7 +90,25 @@ export function makeService({ db, insights, site = {}, now = Date.now, newId, ha
     async createClub(a: { name: string }) { const { name } = read(S.club, a), key = newId(24), id = newId(10); await insert('club', { id, name, key_hash: await hash(key), created_at: at() }); await track('club_created', id); return { key, name }; },
     async club(_: object, key?: string) {
       const c = await club(key), events: (Event & { yes: number })[] = await all(`SELECT e.*, (SELECT count(*) FROM guest g WHERE g.event_id = e.id AND g.answer = 'going')::int AS yes FROM event e WHERE club_id = $1 ORDER BY starts_at DESC`, [c.id]);
-      return { name: c.name, sample: c.sample, events, scores: await all('SELECT * FROM event_score WHERE club_id = $1 ORDER BY starts_at DESC', [c.id]) as Score[], past: await pastOf(c.id) };
+      return { name: c.name, sample: c.sample, early: c.early, events, scores: await all('SELECT * FROM event_score WHERE club_id = $1 ORDER BY starts_at DESC', [c.id]) as Score[], past: await pastOf(c.id) };
+    },
+    async updateClub(a: { early: boolean }, key?: string) { const c = await club(key), { early } = read(S.early, a); await db.query('UPDATE club SET early = $2 WHERE id = $1', [c.id, early]); await track(early ? 'early_on' : 'early_off', c.id); return { early }; },
+    async rate(a: Id & { felt: Felt }, key?: string) { const e = await own(key, a.id), { felt } = read(S.felt, a); stop(!e.closed_at, 409, 'Finish the event first.'); await db.query('UPDATE event SET felt = $2 WHERE id = $1', [e.id, felt]); await track('order_rated', e.club_id, e.id); return view(e.id); },
+    async backup(_: object, key?: string) {
+      const c = await club(key), events = await all('SELECT * FROM event WHERE club_id = $1 ORDER BY starts_at, id', [c.id]);
+      return S.backup.parse({ showcount: 1, name: c.name, past: await all('SELECT name, said_yes, said_maybe, came FROM past_event WHERE club_id = $1 ORDER BY created_at, id', [c.id]), events: await Promise.all(events.map(async e => ({ ...e, guests: await guestsOf(e.id) }))) });
+    },
+    async restore(a: unknown, key?: string) { // adds to what's there and never overwrites, so a wrong file can't wipe anything
+      const c = await club(key), ok = S.backup.safeParse(a); if (!ok.success) throw new Problem(400, 'That isn’t a Showcount backup, or it’s been damaged. Nothing was changed.');
+      const b = ok.data, t = at(), when = (n: number | null) => (n === null ? null : new Date(n)); stop(c.sample, 409, 'The example can’t be changed this way.');
+      const have = new Set((await all('SELECT name, starts_at FROM event WHERE club_id = $1', [c.id])).map(e => e.name + e.starts_at)), fresh = b.events.filter(e => !have.has(e.name + e.starts_at));
+      const old = (await pastOf(c.id)).map(p => `${p.name}|${p.yes}|${p.maybe}|${p.came}`), past = b.past.filter(p => { const i = old.indexOf(`${p.name}|${p.said_yes}|${p.said_maybe}|${p.came}`); if (i < 0) return true; old.splice(i, 1); return false; });
+      for (const p of past) await insert('past_event', { ...p, id: newId(10), club_id: c.id, created_at: t });
+      for (const { guests, ...e } of fresh) {
+        const id = newId(10); await insert('event', { ...e, id, club_id: c.id, created_at: t, starts_at: when(e.starts_at), order_by: when(e.order_by), check_sent_at: when(e.check_sent_at), ordered_at: when(e.ordered_at), closed_at: when(e.closed_at) });
+        for (const g of guests) await insert('guest', { ...g, id: newId(10), event_id: id, created_at: t });
+      }
+      await track('backup_restored', c.id); return { events: fresh.length, past: past.length, skipped: b.events.length - fresh.length + b.past.length - past.length };
     },
     async addPast(a: { name?: string; yes: number; maybe?: number; came: number }, key?: string) { const c = await club(key), p = read(S.past, a), id = newId(10); await insert('past_event', { id, club_id: c.id, name: p.name, said_yes: p.yes, said_maybe: p.maybe, came: p.came, created_at: at() }); await track('past_event_added', c.id); return { id }; },
     async removePast(a: Id, key?: string) { const c = await club(key); await db.query('DELETE FROM past_event WHERE id = $1 AND club_id = $2', [a.id, c.id]); return { ok: true }; },
@@ -125,7 +158,7 @@ export function makeService({ db, insights, site = {}, now = Date.now, newId, ha
       return { sample: c.sample, orders: r.orders as Score[], answers: r.answers as { answer: string; people: number; came: number }[], funnel: r.funnel[0] as Record<string, number>, sql: insights,
         experiment: { A, B, planned: PLANNED, split: splitCheck(A.asked, B.asked), result: compare({ x: A.kept, n: A.asked }, { x: B.kept, n: B.asked }) } };
     },
-    async site() { const r: Record<string, any[]> = {}; for (const [k, sql] of Object.entries(site)) r[k] = await all(sql); return r; },
+    async site() { const r: Record<string, any[]> = {}; for (const [k, sql] of Object.entries(site)) r[k] = await all(sql); return { rows: r, sql: site }; },
     async invite(a: Id) { const e = await one('SELECT * FROM event WHERE id = $1', [a.id]); if (!e) throw new Problem(404, 'We couldn’t find that event.'); await track('invite_viewed', e.club_id, e.id); return card(e); },
     async rsvp(a: Id & z.input<typeof S.rsvp>) {
       const e: Event = await one('SELECT * FROM event WHERE id = $1', [a.id]); if (!e) throw new Problem(404, 'We couldn’t find that event.'); stop(!open(e), 409, 'RSVPs are closed because the food’s been ordered.'); const g = read(S.rsvp, a); stop((await guestsOf(e.id)).length >= 500, 409, 'This event is full.');

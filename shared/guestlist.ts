@@ -1,6 +1,6 @@
 // Reads a guest list from wherever it already lives: a Luma, Partiful or Google Forms export, a spreadsheet, or names pasted from a chat.
 import { MEALS, type Meal } from './order.ts';
-export type Row = { name: string; answer: 'going' | 'maybe' | 'no'; meal: Meal; came: boolean };
+export type Row = { name: string; answer: 'going' | 'maybe' | 'no'; meal: Meal; came: boolean; unsure?: string };
 export type GuestList = { rows: Row[]; skipped: number; hasDoor: boolean; matched: string[] };
 
 function cells(text: string): string[][] {
@@ -17,12 +17,15 @@ function cells(text: string): string[][] {
   out.at(-1)!.push(cur);
   return out.map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
 }
+// Order matters: "not sure" is a maybe, "can not" is a no, and "for sure" is a yes.
+const SAYS: [Row['answer'], RegExp][] = [
+  ['maybe', /^(not (100%? )?sure|unsure|maybe|perhaps|might|may\b|tentative|interested|possibly|peut|prob(ably)?(?! not| can'?t)|50.?50|tbd|idk|dunno|(i'?ll |will |gonna )?try|if\b|depends|hope|hoping|🤔|❓|\?)/],
+  ['no', /^(no\b|nope|nah|non\b|not\b|never|can ?not|can'?t|won'?t|unable|declin|cancel|regret|sorry|out\b|pass\b|sick|busy|away|prob(ably)? (not|can'?t)|def(initely|s)? not|❌|👎|✖|🚫)/],
+  ['going', /^(yes|yep|yea|yup|ya\b|y$|oui|si\b|going|approved|attending|confirmed|registered|accept|coming|in\b|i'?m (in|down|coming|going|there)|i'?ll be|i will be|count me in|down\b|def(initely|s)?\b|for sure|sure|of course|absolutely|can (come|make)|will (come|be)|see you|ok\b|okay|\+1|✅|👍|✔|🙌|🎉|💯)/u],
+];
 export function readAnswer(v: string): Row['answer'] | null {
-  const s = v.toLowerCase().replace(/[’']/g, "'").trim();
-  if (/^(no\b|not |can'?t|cannot|declin|cancel|regret)/.test(s)) return 'no';
-  if (/^(maybe|might|tentative|interested|unsure|possibly)/.test(s)) return 'maybe';
-  if (/^(yes|yep|yeah|going|approved|attending|confirmed|registered|accept|coming|i'?m (in|coming)|i'?ll|y$|\+1)/.test(s)) return 'going';
-  return null; // invited, pending, waitlist: they haven't said anything yet
+  const s = v.toLowerCase().replace(/[’‘]/g, "'").replace(/^[\s\-–—:=,.(]+/, '').trim();
+  return s ? SAYS.find(([, r]) => r.test(s))?.[0] ?? null : null; // invited, pending, waitlist: they haven't said anything yet
 }
 const meal = (v = ''): Meal => (/vegan/i.test(v) ? 'Vegan' : /halal/i.test(v) ? 'Halal' : /veg/i.test(v) ? 'Vegetarian' : MEALS[0]);
 const cameIn = (v = '') => !!v && !/^(no|false|0|not\b.*|n\/a|-)$/i.test(v);
@@ -41,12 +44,16 @@ export function readGuestList(text: string): GuestList {
     }
     return { rows: out, skipped, hasDoor: out.some(r => r.came), matched: [name, status, diet, door].filter(i => i >= 0).map(i => rows[0][i]) };
   }
-  // No header row: one person per line, with an answer after a dash, colon or comma if there is one
+  // No header row: one person per line, with their answer after the name if there is one
   let skipped = 0; const out: Row[] = [];
-  for (const line of text.split('\n').map(l => l.replace(/^[\s\d.)•*-]+/, '').trim()).filter(Boolean)) {
-    const m = line.match(/^(.+?)\s*[-–:,\t]\s*(.+)$/), a = m && readAnswer(m[2]);
-    if (m && a) out.push({ name: m[1].slice(0, 60), answer: a, meal: meal(m[2]), came: false });
-    else if (/[\p{L}]/u.test(line)) out.push({ name: line.slice(0, 60), answer: 'going', meal: MEALS[0], came: false }); else skipped++;
+  for (const line of text.split('\n').map(l => l.replace(/^[\s\d.)•*@-]+/, '').trim()).filter(Boolean)) {
+    if (!/\p{L}/u.test(line)) { skipped++; continue; }
+    const m = line.match(/^(.+?)(?:\s*[–—:,=\t?(]\s*|\s+-+\s*|\s+(?=[^\p{L}\p{N}\s'’-]))(.+)$/u), name = (m ? m[1] : line).trim(), said = m?.[2].replace(/\)$/, '') ?? '', diet = meal(said);
+    const last = !m && line.match(/^(.+)\s+(\S+)$/), tail = last && /^(yes|yep|yeah|yup|no|nope|maybe|going|coming)[!.]*$/i.test(last[2]) ? last : null; // "Sam yes"
+    const answer = tail ? readAnswer(tail[2])! : readAnswer(said) ?? (said && diet === MEALS[0] ? 'maybe' : 'going');
+    // They wrote something we can't read. Calling it a yes would order food for them, so it's a maybe until someone looks.
+    const unsure = !tail && !!said && diet === MEALS[0] && !readAnswer(said);
+    out.push({ name: (tail ? tail[1] : name).slice(0, 60), answer, meal: diet, came: false, ...(unsure && { unsure: said.slice(0, 40) }) });
   }
   return { rows: out, skipped, hasDoor: false, matched: [] };
 }

@@ -2,16 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { bestOrder, chanceOfEnough, quickForecast } from '../../shared/model.ts';
 import { count as howMany } from '../../shared/order.ts';
 import { saved } from '../api.ts';
-import { money, Odds, pct, Plates, Regret } from '../ui.tsx';
+import { Copy, money, Odds, pct, Plates, Regret } from '../ui.tsx';
 import { go } from '../App.tsx';
+import { pack, unpack } from '../share.ts';
 
 export type PastRow = { yes: number; maybe: number; came: number; sent?: boolean };
 export const START = { yes: 42, maybe: 9, food: 'Large pizza', feeds: 3, price: 18, walk_ins: 0, regret: 3, past: [] as PastRow[], touched: false };
 export const FOODS: Record<string, [number, number]> = { 'Large pizza': [3, 18], 'Sandwich platter': [10, 65], 'Boxed meal': [1, 13], 'Tray of pasta': [12, 70] };
 const n = (v: string, max = 500) => Math.min(max, Math.max(0, Math.floor(+v) || 0));
 
-export function Count() {
-  const [q, setQ] = useState(() => saved.json('count', START)), set = (p: Partial<typeof START>) => setQ(x => ({ ...x, ...p, touched: true })), [past, setPast] = useState({ yes: '', came: '' }), [came, setCame] = useState(''), top = useRef<HTMLDivElement>(null), [away, setAway] = useState(false);
+export function Count({ shared }: { shared?: string }) {
+  const got = useMemo(() => (shared ? unpack(shared) : null), [shared]), [q, setQ] = useState(() => (got ? { ...START, ...got } : saved.json('count', START))), set = (p: Partial<typeof START>) => setQ(x => ({ ...x, ...p, touched: true })), [past, setPast] = useState({ yes: '', came: '' }), [came, setCame] = useState(''), top = useRef<HTMLDivElement>(null), [away, setAway] = useState(false);
   useEffect(() => { const o = new IntersectionObserver(([e]) => setAway(!e.isIntersecting)); o.observe(top.current!); return () => o.disconnect(); }, []); // keeps the answer in sight while you change things further down
   useEffect(() => { if (q.touched) saved.put('count', JSON.stringify(q)); }, [q]);
   const f = useMemo(() => quickForecast(q.yes, q.maybe, q.walk_ins, q.past), [q.yes, q.maybe, q.walk_ins, q.past]), feeds = Math.max(1, q.feeds), best = bestOrder(f.pmf, { feeds, regret: q.regret }), usual = Math.ceil(q.yes / feeds), less = usual - best.packs, some = q.yes + q.maybe > 0;
@@ -21,7 +22,8 @@ export function Count() {
     <div className="table"><div className="wrap hero">
       <div><h1>People say yes.<br />Then they don’t come.</h1>
         <p className="fill"><label><input id="yes" inputMode="numeric" size={3} value={q.yes || ''} placeholder="0" onChange={e => set({ yes: n(e.target.value) })} aria-label="How many said yes" /> said yes</label> and <label><input id="maybe" inputMode="numeric" size={3} value={q.maybe || ''} placeholder="0" onChange={e => set({ maybe: n(e.target.value) })} aria-label="How many said maybe" /> said maybe</label>. I’m ordering <select id="food" aria-label="What you’re ordering" value={q.food in FOODS ? q.food : 'other'} onChange={e => { const v = e.target.value; set(v === 'other' ? { food: 'Tray', feeds: 8, price: 40 } : { food: v, feeds: FOODS[v][0], price: FOODS[v][1] }); }}>{Object.keys(FOODS).map(k => <option key={k} value={k}>{howMany(2, k).slice(2)}</option>)}<option value="other">something else</option></select>.</p>
-        <div className="answer" aria-live="polite" ref={top}>{some ? <><strong>Order {howMany(best.packs, q.food)}.</strong><span>{f.low === f.high ? `About ${f.low}` : `Somewhere from ${f.low} to ${f.high}`} people will probably come. {less > 0 ? `That’s ${money(less * q.price * 100)} less than feeding every yes.` : ''}</span></> : <><strong>How many said yes?</strong><span>Type a number above and you’ll get an order.</span></>}</div></div>
+        {got && !q.touched ? <p className="note">Someone shared this count with you. Change anything you like, it won’t change theirs.</p> : shared && !got ? <p className="note">That link got cut off, so here’s a fresh start.</p> : !q.touched && <p className="note">These are sample numbers. Put yours in.</p>}
+        <div className="answer" aria-live="polite" ref={top}>{some ? <><strong>Order {howMany(best.packs, q.food)}.</strong><span>{f.low === f.high ? `About ${f.low}` : `Somewhere from ${f.low} to ${f.high}`} people will probably come. {less > 0 ? `That’s ${money(less * q.price * 100)} less than feeding every yes.` : ''}</span></> : <><strong>How many said yes?</strong><span>Type a number above and you’ll get an order.</span></>}</div>{some && <div className="row share"><Copy text={`${location.origin}${location.pathname}#${pack(q)}`}>Copy a link to this</Copy></div>}</div>
       <Plates order={some ? best.plates : 0} yes={q.yes} food={q.food} />
     </div></div>
     <div className="wrap two">

@@ -45,7 +45,7 @@ export function Copy({ text, children = 'Copy' }: { text: string; children?: Rea
   const [said, say] = useState(''); useEffect(() => { if (said) { const t = setTimeout(() => say(''), 2500); return () => clearTimeout(t); } }, [said]);
   return <button type="button" className="plain" onClick={() => navigator.clipboard.writeText(text).then(() => say('Copied'), () => say('Select the text to copy it'))}><span aria-live="polite">{said || children}</span></button>;
 }
-export function Save({ name, text, children }: { name: string; text: string; children: ReactNode }) { // a file made on this page
-  if (self !== top) return null; // previews inside other sites block downloads
-  return <button type="button" className="plain" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }}>{children}</button>;
+export function Save({ name, text, type = 'text/calendar', children }: { name: string; text: string; type?: string; children: ReactNode }) { // a file made on this page
+  if (self !== top) return type === 'text/calendar' ? null : <Copy text={text}>Copy it instead</Copy>; // previews inside other sites block downloads
+  return <button type="button" className="plain" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }}>{children}</button>;
 }

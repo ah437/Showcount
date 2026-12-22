@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS guest (
 CREATE TABLE IF NOT EXISTS activity (
   at timestamptz NOT NULL, name text NOT NULL, club_id text, event_id text, guest_id text
 );
+-- Added after the first release, so databases that already exist catch up
+ALTER TABLE event ADD COLUMN IF NOT EXISTS felt text CHECK (felt IN ('too little', 'about right', 'too much')); -- how the amount felt to the organizer
+ALTER TABLE club ADD COLUMN IF NOT EXISTS early boolean NOT NULL DEFAULT false; -- asked to try new things first
 CREATE INDEX IF NOT EXISTS event_by_club ON event (club_id);
 CREATE INDEX IF NOT EXISTS guest_by_event ON guest (event_id);
 CREATE INDEX IF NOT EXISTS activity_by_event ON activity (event_id, name);
@@ -56,5 +59,6 @@ SELECT id AS event_id, club_id, name, starts_at, closed_at, yes, came, plates, e
   came BETWEEN forecast_low AND forecast_high AS in_range,
   forecast_low, forecast_mid, forecast_high,
   (usual_packs - ordered_packs) * price_cents AS saved_cents,
-  ordered_packs = suggested_packs AS took_suggestion
+  ordered_packs = suggested_packs AS took_suggestion,
+  felt
 FROM miss;

@@ -6,14 +6,15 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { makeService, Problem, type Db } from '../shared/service.ts';
 import { ROUTES, type Op } from '../shared/routes.ts';
+import type { Rollout } from '../shared/flags.ts';
 import { insights, site } from './db.ts';
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex'), LETTERS = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newId = (n: number) => Array.from({ length: n }, () => LETTERS[randomInt(LETTERS.length)]).join('');
-type Settings = { db: Db; now?: () => number; siteKey?: string; limit?: number; trustProxy?: boolean; log?: boolean };
+type Settings = { db: Db; now?: () => number; siteKey?: string; rollout?: Rollout; limit?: number; trustProxy?: boolean; log?: boolean };
 
-export async function createApp({ db, now, siteKey, limit = 240, trustProxy = false, log = false }: Settings) {
-  const app = Fastify({ logger: log && { redact: ['req.headers.authorization'] }, trustProxy, bodyLimit: 200_000 }), { ops } = makeService({ db, insights, site, now, newId, hash: sha });
+export async function createApp({ db, now, siteKey, rollout, limit = 240, trustProxy = false, log = false }: Settings) {
+  const app = Fastify({ logger: log && { redact: ['req.headers.authorization'] }, trustProxy, bodyLimit: 2_000_000 }), { ops } = makeService({ db, insights, site, rollout, now, newId, hash: sha });
   await app.register(rateLimit, { max: limit, timeWindow: '1 minute', errorResponseBuilder: () => Object.assign(new Error('That’s a lot of requests. Give it a minute.'), { statusCode: 429 }) });
   app.addHook('onSend', async (_req, reply) => { reply.headers({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:" }); });
   app.setErrorHandler((e: any, req, reply) => {

@@ -8,7 +8,7 @@ export const saved = { get, put, json: <T,>(k: string, fallback: T): T => { try 
 export class ApiError extends Error { status: number; constructor(status: number, m: string) { super(m); this.status = status; } }
 
 export const http = (key: () => string | null): Api => async (op, args) => {
-  const [method, path] = ROUTES[op as Op], rest: Record<string, unknown> = { ...args }, url = path.replace(/:(\w+)/g, (_, k) => { const v = String(rest[k]); delete rest[k]; return encodeURIComponent(v); });
+  const [method, path] = ROUTES[op as Op], rest: Record<string, unknown> = { ...(args as object) }, url = path.replace(/:(\w+)/g, (_, k) => { const v = String(rest[k]); delete rest[k]; return encodeURIComponent(v); });
   let r: Response; try { r = await fetch('/api' + url, { method, headers: { Authorization: 'Bearer ' + (key() ?? ''), ...(method === 'GET' ? {} : { 'Content-Type': 'application/json' }) }, body: method === 'GET' ? undefined : JSON.stringify(rest) }); } catch { throw new ApiError(0, 'We couldn’t reach Showcount. Check your connection and try again.'); }
   const body = await r.json().catch(() => ({ error: 'Something broke on our side. Try again in a minute.' })); if (!r.ok) throw new ApiError(r.status, body.error); return body;
 };
