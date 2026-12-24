@@ -1,6 +1,6 @@
 # Showcount
 
-<a href="https://ah437.github.io/Showcount/"><img src="docs/images/hero.gif" alt="42 people said yes, but at the last two events only about half came. About 23 will probably come, so Showcount says to order 30 plates, not 42." width="100%"></a>
+<a href="https://ah437.github.io/Showcount/"><img src="docs/images/hero.gif" alt="Showcount in one picture. 42 people said yes, about 23 will probably come, so it says to order for 30: a stack of 10 pizzas, not 14." width="100%"></a>
 
 [![Tests](https://github.com/ah437/Showcount/actions/workflows/ci.yml/badge.svg)](https://github.com/ah437/Showcount/actions/workflows/ci.yml)
 
