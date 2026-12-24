@@ -42,28 +42,58 @@ if (!only || only === 'stills') { const f = await page(1200, 800, 1); await f.go
   const w = await page(1240, 760), pic = (n: string) => `data:image/png;base64,${readFileSync(OUT + n + '.png', 'base64')}`; await w.setContent(`<style>body{margin:0;background:#dfe6fd;height:760px;display:flex;justify-content:center;gap:56px;overflow:hidden}img{width:320px;height:656px;object-fit:cover;object-position:top;border:11px solid #131a35;border-radius:44px;box-sizing:border-box;margin-top:70px;box-shadow:0 22px 44px #13206040}img:nth-child(2){margin-top:34px}</style>${['phone-count', 'phone-guest', 'phone-door'].map(n => `<img src="${pic(n)}">`).join('')}`); await shot(w, 'phones'); for (const n of ['phone-count', 'phone-guest', 'phone-door']) rmSync(OUT + n + '.png');
 }
 if (!only || only === 'hero') { // the story at the top of the README, drawn from the plate the app uses and numbers from the real forecast
-  const yes = 42, past = [{ yes: 38, maybe: 0, came: 20 }, { yes: 31, maybe: 0, came: 17 }], f = quickForecast(yes, 0, 0, past), best = bestOrder(f.pmf, { feeds: 3, regret: 3 });
+  const HERO = 10.8, yes = 42, past = [{ yes: 38, maybe: 0, came: 20 }, { yes: 31, maybe: 0, came: 17 }], f = quickForecast(yes, 0, 0, past), best = bestOrder(f.pmf, { feeds: 3, regret: 3 });
   const words = [
     [`${yes} said yes.<br>Order for ${best.plates}.`, 'Showcount works out how much food to get for a free event, when you don’t know who’ll actually show up.', `<b>${best.plates}</b> plates to order, <b>${yes - best.plates}</b> you probably don’t need`],
     [`${yes} people<br>said yes.`, `You’re ordering the pizza. Do you really need enough for ${yes}?`, `<b>${yes}</b> people said yes`],
     ['But they won’t<br>all come.', `Last time, ${past[0].yes} said yes and ${past[0].came} came. The time before, ${past[1].yes} said yes and ${past[1].came} came.`, `About <b>${f.mid}</b> will probably come`],
     [`So order<br>for ${best.plates}.`, `That’s ${best.packs} large pizzas: a few spare in case more people come, but not enough for all ${yes}.`, `<b>${best.plates}</b> plates to order, <b>${yes - best.plates}</b> you probably don’t need`]];
-  const p = await page(1280, 640, 1), dir = mkdtempSync(tmpdir() + '/hero-'); await p.goto(U); await p.waitForSelector('.plates svg.on'); await p.evaluate(([words, yes, order, come]) => {
-    const inner = document.querySelector('.plates svg.on')!.innerHTML, person = '<g class="person"><circle cx="40" cy="40" r="35" fill="#dfe6fd"/><circle cx="40" cy="31" r="11" fill="#2348c7"/><path d="M19 60a21 18 0 0 1 42 0z" fill="#2348c7"/></g>';
-    document.body.innerHTML = `<style>body{background:#2348c7;width:1280px;height:640px;overflow:hidden;position:relative;color:#fff}.l{position:absolute;left:72px;top:56px;font:700 34px Gabarito}.t{position:absolute;left:72px;top:164px;width:530px}.t h1{font-size:80px;letter-spacing:-.02em;line-height:1.02;white-space:nowrap}.t p{font-size:27px;line-height:1.4;margin:26px 0 0;max-width:490px}.g{position:absolute;left:654px;top:52px;display:grid;grid-template-columns:repeat(7,72px);gap:9px}.g svg{width:72px;height:72px;overflow:visible}.g svg *{transition:none!important}.c{position:absolute;left:654px;top:552px;font-size:25px}</style><div class="l">Showcount</div>${words.map(w => `<div class="s"><div class="t"><h1>${w[0]}</h1><p>${w[1]}</p></div><div class="c">${w[2]}</div></div>`).join('')}<div class="g plates">${`<svg viewBox="0 0 80 80">${inner}${person}</svg>`.repeat(yes)}</div>`;
-    const cells = [...document.querySelectorAll('.g svg')].map(e => ['.plate', '.ring', '.person'].map(c => e.querySelector(c) as SVGElement)), says = [...document.querySelectorAll('.s')] as HTMLElement[];
-    const stays = new Set(cells.map((_, i) => i).sort((a, b) => (a * 17 + 5) % yes - (b * 17 + 5) % yes).slice(0, come)), on = (t: number, at: number, ms = .3) => { const k = Math.min(1, Math.max(0, (t - at) / ms)); return 1 - (1 - k) ** 3; };
-    const put = (e: SVGElement, k: number) => { e.style.opacity = String(Math.min(1, k * 1.5)); e.style.transformOrigin = '40px 40px'; e.style.transform = `scale(${.3 + .7 * k})`; };
-    (window as any).draw = (t: number) => { // seconds: 0 the answer, 4 who said yes, 7.5 who'll come, 12.5 the order, 16.5 the answer again
-      const cut = [4, 7.5, 12.5, 16.5], now = cut.filter(c => t >= c).length % 4; says.forEach((e, i) => { e.style.opacity = i === now ? String(t < cut[0] ? 1 : on(t, cut[(now + 3) % 4], .35)) : '0'; });
-      cells.forEach(([plate, ring, who], i) => { const c = i % 7, r = Math.floor(i / 7), wave = (c + r) * .05, land = 12.6 + i * .035;
-        const food = i < order ? t < 6 ? 1 - on(t, 4, .3) : on(t, land) : 0, leaves = stays.has(i) ? 0 : on(t, 8.1 + wave), here = on(t, 4.2 + wave) * (1 - leaves) * (1 - on(t, 12.4, .25));
-        put(plate, food); put(who, here); ring.style.opacity = String(i < order ? leaves * (1 - on(t, land)) : t < 4 ? 1 : t < 6 ? 1 - on(t, 4) : Math.max(leaves, on(t, 12.5))); });
-    }; (window as any).draw(0);
-  }, [words, yes, best.plates, f.mid] as [string[][], number, number, number]);
-  const list: string[] = [], fps = 20, moves = [[4, 5.3], [7.5, 9.1], [12.4, 14.4], [16.5, 16.9]]; let t = 0, n = 0; while (t < 19) { // film only the parts that move
-    const move = moves.find(([a, z]) => t >= a - .001 && t < z), next = move ? t + 1 / fps : moves.find(([a]) => a > t)?.[0] ?? 19, file = `${dir}/${n++}.png`; await p.evaluate(k => (window as any).draw(k), t); await p.screenshot({ path: file }); list.push(`file '${file}'\nduration ${(next - t).toFixed(3)}`); t = next; }
-  writeFileSync(dir + '/list', list.join('\n') + `\nfile '${dir}/${n - 1}.png'\n`);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', dir + '/list', '-vf', `fps=${fps},split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', OUT + 'hero.gif']); rmSync(dir, { recursive: true });
+  const p = await page(1280, 640, 1), dir = mkdtempSync(tmpdir() + '/hero-'); await p.goto(U); await p.waitForSelector('.plates svg.on'); await p.evaluate(([words, yes, order, come, T]) => {
+    const inner = document.querySelector('.plates svg.on')!.innerHTML, person = '<g class="person"><circle cx="40" cy="40" r="35" fill="#dfe6fd"/><circle class="head" cx="40" cy="31" r="11" fill="#2348c7"/><path d="M19 60a21 18 0 0 1 42 0z" fill="#2348c7"/></g>';
+    const line = (l: string, i: number) => `<span class="line">${i ? `<span class="w">${l}</span>` : l.replace(/^(\d+ )?(.*)$/, (_, n, rest) => (n ? `<span class="w same">${n.trim()}</span> ` : '') + `<span class="w">${rest}</span>`)}</span>`;
+    document.body.innerHTML = `<style>body{background:#2348c7;width:1280px;height:640px;overflow:hidden;position:relative;color:#fff}.l{position:absolute;left:72px;top:56px;font:700 34px Gabarito}.t{position:absolute;left:72px;top:164px;width:530px}.t h1{font-size:80px;letter-spacing:-.02em;line-height:1.02;white-space:nowrap}.line{display:block}.w{display:inline-block}.t p{font-size:27px;line-height:1.4;margin:26px 0 0;max-width:490px}.g{position:absolute;left:654px;top:52px;display:grid;grid-template-columns:repeat(7,72px);gap:9px}.g svg{width:72px;height:72px;overflow:visible}.g svg *{transition:none!important}.g .plate,.g .slice,.g .ring,.g .person,.g .head{transform-origin:40px 40px}.c{position:absolute;left:654px;top:552px;font-size:25px}.c b{font-variant-numeric:tabular-nums}</style><div class="l">Showcount</div>${words.map(w => `<div class="s"><div class="t"><h1>${w[0].split('<br>').map(line).join('')}</h1><p>${w[1]}</p></div><div class="c">${w[2]}</div></div>`).join('')}<div class="g plates">${`<svg viewBox="0 0 80 80">${inner}${person}</svg>`.repeat(yes)}</div>`;
+
+    // Easing. Everything is worked out from the time alone, and everything that repeats fits a whole number of times into T, so the last frame runs into the first
+    const { PI, sin, cos, exp, min, max } = Math, clamp = (k: number) => min(1, max(0, k)), span = (t: number, at: number, len: number) => clamp((t - at) / len);
+    const soft = (k: number) => k * k * k * (k * (k * 6 - 15) + 10), out = (k: number) => 1 - (1 - k) ** 4, spring = (x: number) => x <= 0 ? 0 : 1 - exp(-11 * x) * (cos(14 * x) + 11 / 14 * sin(14 * x)), bump = (x: number) => exp(-x * x);
+    const pose = (e: SVGElement, o: number, x = 0, y = 0, turn = 0, sx = 1, sy = sx) => { e.style.opacity = o.toFixed(3); e.style.transform = `translate(${x.toFixed(3)}px,${y.toFixed(3)}px) rotate(${turn.toFixed(3)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`; };
+
+    // Seconds: 0 the answer, 2.1 who said yes, 4.2 who'll come, 7.2 the order, 9.6 the answer again
+    const cut = [2.1, 4.2, 7.2, 9.6], stays = new Set(Array.from({ length: yes }, (_, i) => i).sort((a, b) => (a * 17 + 5) % yes - (b * 17 + 5) % yes).slice(0, come));
+    const cells = [...document.querySelectorAll('.g svg')].map((svg, i) => {
+      const plate = svg.querySelector('.plate') as SVGElement, slice = document.createElementNS('http://www.w3.org/2000/svg', 'g'); slice.setAttribute('class', 'slice'); slice.append(...[...plate.children].slice(3)); plate.append(slice);
+      const ring = svg.querySelector('.ring') as SVGElement; ring.setAttribute('pathLength', '221'); // 17 whole dashes, so there's no seam when it turns
+      const d = i % 7 + Math.floor(i / 7); return { i, d, plate, slice, ring, who: svg.querySelector('.person') as SVGElement, head: svg.querySelector('.head') as SVGElement, meet: 2.12 + d * .035, go: stays.has(i) ? Infinity : 4.45 + d * .065 + (i * 5 % 7) * .012, serve: 7.23 + i * .026, hop: 5.8 + (i * 11 % yes) / yes * .95 };
+    });
+    const says = [...document.querySelectorAll('.s')].map((s, n) => ({ from: cut[(n + 3) % 4], stay: (cut[n] - cut[(n + 3) % 4] + T) % T, parts: [...s.querySelectorAll('.w, p, .c')].map(e => ({ e: e as HTMLElement, late: e.matches('.c') ? n === 3 ? .24 : .13 : e.matches('p') ? .1 : e.parentElement!.previousElementSibling ? .045 : 0, heldIn: n === 1 && e.matches('.same') || n === 0 && e.matches('.c'), heldOut: n === 0 && e.matches('.same') || n === 3 && e.matches('.c') })) }));
+    const counts = [...document.querySelectorAll('.c')].map(e => e.querySelector('b')!), tell = (n: number, k: number) => { if (counts[n].textContent !== String(k)) counts[n].textContent = String(k); };
+
+    (window as any).draw = (t: number) => {
+      for (const { from, stay, parts } of says) { const age = (t - from + T) % T; for (const { e, late, heldIn, heldOut } of parts) { // words lift away, and the next ones rise into place. Words that don't change stay put
+        const k = heldIn ? 1 : out(span(age, .16 + late, .45)), gone = heldOut ? Number(age >= stay - 1e-6) : span(age, stay + late * .1, .15) ** 2; e.style.opacity = (min(1, k * 1.3) * (1 - gone)).toFixed(3); e.style.transform = `translateY(${(26 * (1 - k) - (heldOut ? 0 : 20 * gone)).toFixed(2)}px)`; } }
+      tell(2, cells.filter(c => t < c.go + .13).length); tell(3, t < cut[2] ? 0 : cells.filter(c => c.i < order && t >= c.serve + .1).length);
+
+      for (const { i, d, plate, slice, ring, who, head, meet, go, serve, hop } of cells) {
+        const food = i < order, stayed = go === Infinity, idle = Math.floor(t / .12 + .01) * .12, sway = sin(2 * PI * idle / 2.16 - d * .55), wave = [.75, 3.2, 9.65].reduce((s, at) => s + bump((t - at - d * .05) / .12), 0); // a ripple that crosses the table
+        const lift = -4 * wave, size = 1 + .05 * wave, spin = 360 / 17 * 3 * idle / T; let P = 0, px = 1, py = 0, ps = 1, S = 0, W = 0, wx = 1, wy = 0, ws = 1, wr = 0, wd = 0, R = 0, rs = 1;
+        if (t < cut[1]) { // plates turn over into people
+          if (food) { const k = soft(span(t, meet, .4)), a = cos(PI * k); P = Number(a > 0); W = 1 - P; px = wx = max(.03, Math.abs(a)); ps = ws = 1 + .1 * sin(PI * k); py = wy = -5 * sin(PI * k); S = -14 * k; }
+          else { const k = spring(t - meet - .08); W = clamp(k * 1.6); ws = .35 + .65 * k; wy = 14 * (1 - k); R = 1 - out(span(t, meet, .24)); rs = 1 + .12 * (1 - R); }
+          wd = 5 * (1 - spring(t - meet - .2)) * W;
+        } else if (t < serve) { // some of them wander off and leave an empty place
+          const k = span(t, go, .42), e = k * k * (1.7 * k - .7); W = 1 - soft(span(k, .45, .55)); ws = 1 - .55 * e; wd = 16 * e; wr = 16 * e; wy = 8 * e; R = out(span(t, go + .14, .3)); rs = .8 + .2 * spring(t - go - .14);
+          if (stayed) wy = -7 * sin(PI * span(t, hop, .36));
+        } else if (food) { // plates land one after another
+          const x = t - serve;
+          if (stayed) { const k = soft(clamp(x / .36)), a = cos(PI * k); W = Number(a > 0); P = 1 - W; px = wx = max(.03, Math.abs(a)); ps = ws = 1 + .1 * sin(PI * k); py = wy = -5 * sin(PI * k); S = -26 * (1 - spring(x - .15)); }
+          else { const k = spring(x); P = clamp(x / .1); ps = .7 + .3 * k; py = -26 * (1 - k); S = -30 * (1 - spring(x - .04)); R = 1 - out(clamp((x - .05) / .27)); rs = 1 + .2 * (1 - R); }
+        } else { const x = t - serve; if (stayed) { const k = clamp(x / .32); W = 1 - soft(k); ws = 1 - .5 * k * k; wy = 8 * k * k; R = out(clamp((x - .1) / .3)); rs = .8 + .2 * spring(x - .1); } else R = 1; }
+        pose(plate, P, 0, py + lift, 0, ps * size * px, ps * size); pose(slice, 1, 0, 0, S + 3 * sway + 7 * wave);
+        pose(who, W, stayed || t < cut[1] ? 0 : wd, wy + lift, wr, ws * size * wx, ws * size); pose(head, 1, 1.1 * sway, t < cut[1] ? -wd * .6 : 0); pose(ring, R, 0, 0, spin, rs * (1 + .03 * wave));
+      }
+    };
+  }, [words, yes, best.plates, f.mid, HERO] as [string[][], number, number, number, number]);
+  const cs = 3, n = Math.round(HERO * 100 / cs); for (let i = 0; i < n; i++) { await p.evaluate(t => (window as any).draw(t), i * cs / 100); await p.screenshot({ path: `${dir}/${String(i).padStart(4, '0')}.png` }); } // a GIF counts time in hundredths, so 3 of them a frame is an even 33 a second
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', `100/${cs}`, '-i', dir + '/%04d.png', '-vf', 'split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', OUT + 'hero.gif']); rmSync(dir, { recursive: true });
 }
 await b.close(); server.kill();
