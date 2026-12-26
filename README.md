@@ -14,6 +14,8 @@ At events at my university, I kept seeing student groups order food from the RSV
 
 Before building anything, I talked to about four or five members from each of three student clubs. They told me they'd ordered the wrong amount before. They also had past turnouts logged and wanted to use them, which is why you can add past events.
 
+Before writing any code, I worked out the attendance and ordering calculations by hand to test the idea.
+
 If 42 people say they're coming to your club's pizza night, 42 people are not going to come. At small free events [around 37% of people who sign up don't show](https://web.pheedloop.com/blog/event-data-lab-report-5). So whoever is ordering either buys for everyone and throws a bunch out, or guesses a lower number and hopes it's enough. I wanted something better than guessing.
 
 ## How to use it
