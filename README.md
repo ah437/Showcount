@@ -69,9 +69,11 @@ The longer explanation is in [docs/forecast.md](docs/forecast.md).
 
 ## Does it actually work?
 
-I don't know yet, because I haven't used it at a real event. The group in the demo is made up. I've tested it on thousands of simulated events, where it usually beat simple rules like ordering for everyone who said yes. But I made up those events too, so that only says so much. It also does a lot worse when turnout is more random than I assumed.
+In simulations, yes. Across 2,400 made-up events, Showcount's orders cost about half as much in waste and shortages as ordering for everyone who said yes ($42 vs. $84 per event). It still came out ahead when I made groups flakier or more reliable than I'd assumed.
 
-It doesn't know about things like weather or exams either, so you still have to use some judgment.
+**A made-up example:** 100 people say yes. Your last two events had 63 of 100 and 57 of 90 show up. Showcount expects around 65 people, probably between 41 and 83, and says to order 25 large pizzas instead of the 34 it would take to feed everyone.
+
+The lead shrinks when turnout is much more random than I assumed, and it ran short more often than ordering for everyone. It doesn't know about things like weather or exams either, so you still have to use some judgment. The next step is testing it at a real event. The full results are in [docs/forecast.md](docs/forecast.md#does-it-work).
 
 ## Tech
 
