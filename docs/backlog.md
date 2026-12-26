@@ -6,7 +6,7 @@ In order, top first. An item moves up when I learn something, not because it's b
 
 | | What | Why it's here | Size | Ready? |
 |---:|---|---|---|---|
-| 1 | Six conversations | Everything below is a guess until then | 3 days | Yes |
+| 1 | Six longer interviews | [Early chats](discovery.md#what-i-heard-first) say the problem's real. Not how much it matters | 3 days | Yes |
 | 2 | Switch the website on | [Nobody can try it until then](running-it.md#what-depends-on-what) | Minutes | Yes |
 | 3 | Try real Luma and Partiful files | Could break the most useful feature | Half a day | Need a file |
 | 4 | One real event | First honest test of the forecast | 2 days | After 1 to 3 |

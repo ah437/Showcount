@@ -8,7 +8,7 @@ The ones that weren't obvious, and what each one cost.
 
 **2. Give an answer before asking for anything.** Quick count used to be step four of setting up an event. Now it's the front page. *Cost:* people can use it forever and never make an event. I think that's fine, because they still come back to add how many came.
 
-**3. Let people add past events from memory.** A new group's range is so wide it's hardly useful: 11 to 44 people for 42 yeses. Two rough memories bring it down to around 14 to 37. *Cost:* a badly remembered event pulls the forecast the wrong way. See 12.
+**3. Let people add past events, even from memory.** Club members I talked to had old results logged and wanted to use them. A new group's range is so wide it's hardly useful: 11 to 44 people for 42 yeses. Two rough memories bring it down to around 14 to 37. *Cost:* a badly remembered event pulls the forecast the wrong way. See 12.
 
 **4. A range, not a number.** *Cost:* some people just want to be told. They still get one clear order.
 
