@@ -2,7 +2,16 @@
 
 # Discovery
 
-**I haven't talked to anyone yet.** Everything here is from published sources, or it's a guess with a label on it. This page is mostly about finding out.
+**I've had early chats, but no structured interviews yet.** Apart from those chats, everything here is from published sources, or it's a guess with a label on it. This page is mostly about finding out.
+
+## What I heard first
+
+Before building, I talked to about four or five members from each of three student clubs. These were informal, so I'm treating them as a starting point and not proof.
+
+| What they said | What I did about it |
+|---|---|
+| They'd ordered the wrong amount before | Took it as a sign the problem was worth working on |
+| They had results from past events logged, and wanted to put them in | Built [past events](decisions.md) into the forecast |
 
 ## The job
 
@@ -69,7 +78,7 @@ The two I'm least sure of are at the top, and no amount of code will settle them
 
 ## The conversations
 
-Six people who ordered food for a free event in the last six months, 15 minutes each. Not close friends. The app stays closed until the end.
+These are the longer ones, still to do. Six people who ordered food for a free event in the last six months, 15 minutes each. Not close friends. The app stays closed until the end.
 
 1. Tell me about the last event you ordered food for.
 2. How'd you pick the amount?
@@ -133,4 +142,4 @@ Guests get told: "We keep your name, food choice and whether you came, so we ord
 
 | Date | What happened | What changed |
 |---|---|---|
-| | | |
+| Before building | Club members said they had past results logged and wanted to use them | You can add past events, and the forecast adjusts to them |

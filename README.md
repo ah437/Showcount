@@ -10,6 +10,10 @@ Showcount is a web app that helps you figure out how much food to order for a fr
 
 ## Why I made it
 
+At events at my university, I kept seeing student groups order food from the RSVP count and get it wrong. Sometimes there were piles of leftovers. Other times people went without.
+
+Before building anything, I talked to about four or five members from each of three student clubs. They told me they'd ordered the wrong amount before. They also had past turnouts logged and wanted to use them, which is why you can add past events.
+
 If 42 people say they're coming to your club's pizza night, 42 people are not going to come. At small free events [around 37% of people who sign up don't show](https://web.pheedloop.com/blog/event-data-lab-report-5). So whoever is ordering either buys for everyone and throws a bunch out, or guesses a lower number and hopes it's enough. I wanted something better than guessing.
 
 ## How to use it
@@ -91,6 +95,12 @@ npm test
 
 The hosted version can also connect to Metabase and Amplitude, but both are optional and neither gets guest names. Setup is in [docs/running-it.md](docs/running-it.md).
 
+## My role
+
+I came up with the idea and ran it as the product owner. I decided what it should do, how it should weigh wasted food against running out, and what to leave out. I used Claude, an AI assistant, to turn those decisions into code.
+
+The hardest part was that predicting the average turnout isn't enough, because one night can be very different from the next. That's why Showcount gives a range, and why the slider lets you decide how careful to be.
+
 ## What I learned
 
 I expected the math to be the hard part, but it was harder to deal with a group's first event, when there's no history to go on. Letting people add old events from memory helped more than any change I made to the formula.
@@ -101,7 +111,7 @@ And I dropped a feature I was sure about. I was going to make remembered events 
 
 ## What's next
 
-I want to talk to six people who order food for events, then try it at a real one. If it turns out people don't really mind having leftovers, [I'll probably stop there](docs/discovery.md#when-id-stop).
+I want to do six longer interviews with people who order food for events, then try it at a real one. If it turns out people don't really mind having leftovers, [I'll probably stop there](docs/discovery.md#when-id-stop).
 
 ## More docs
 

@@ -74,7 +74,7 @@ That's the whole growth plan for now. If people don't share it on their own, a r
 
 | | Now | Goal |
 |---|---:|---:|
-| Conversations with people who order food | 0 | 6 |
+| Structured interviews with people who order food, on top of the [early chats](discovery.md#what-i-heard-first) | 0 | 6 |
 | People who get to an order without help, out of 5 | 0 | 4 |
 | Real events with the organizer's own guess written down first | 0 | 3 |
 | Of those, times Showcount's order was closer | 0 | 2 |
