@@ -10,7 +10,7 @@ Web app that estimates how many people will actually show up to a free event, an
 
 At events at my university, I kept seeing student groups order food from the RSVP count and get it wrong. Sometimes there were piles of leftovers. Other times people went without.
 
-At small free events, [around 37% of people who sign up don't show](https://web.pheedloop.com/blog/event-data-lab-report-5). Before building anything, I talked to four or five members from each of three student clubs. They'd all ordered the wrong amount before, and they had past turnouts logged that they wanted to use. I worked out the math by hand first, then built it.
+At small free events, [around 37% of people who sign up don't show](https://web.pheedloop.com/blog/event-data-lab-report-5). Before building anything, I talked to four or five members from each of three student clubs. They told me they'd ordered the wrong amount before, and they had past turnouts logged that they wanted to use. I worked out the math by hand first, then built it.
 
 ## What it does
 
