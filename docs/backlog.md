@@ -1,4 +1,4 @@
-[Docs](README.md) / **Backlog**
+[Docs](README.md) / Backlog
 
 # Backlog
 
@@ -20,7 +20,7 @@ Items near the top are small and clear. Items near the bottom are vague on purpo
 
 The ones that are ready are [tickets](https://github.com/ah437/Showcount/issues), with what done looks like on each. Bugs [have their own queue](running-it.md#when-something-breaks). There's a [file for Jira](../planning/jira-import.csv) too, with the same tickets grouped under three epics.
 
-**Next sprint, 11 to 22 January:** find out if anyone minds. Six conversations, five people trying it, one real guest file, the website on, and the "sounds good" bug. 14 points. It's my first sprint with points, so I'll find out if that's too many.
+Next sprint, 11 to 22 January: find out if anyone minds. Six conversations, five people trying it, one real guest file, the website on, and the "sounds good" bug. 14 points. It's my first sprint with points, so I'll find out if that's too many.
 
 ## How I compare ideas
 
@@ -60,19 +60,19 @@ Reminders are the more exciting feature. More people answer, the forecast gets s
 
 A sharper forecast is no use to someone whose history just disappeared. And reminders would've broken a promise: guests give a name, and that's it.
 
-**What would change my mind:** fewer than half of guests answering at the first few real events.
+What would change my mind: fewer than half of guests answering at the first few real events.
 
 ## Things I said no to
 
 | | Why |
 |---|---|
-| **Count remembered events for less** | It sounded obviously right, so I nearly just built it. Then I ran 4,000 invented groups first. It only helped when people's memories were off by around 30%, and made things slightly worse otherwise. [The numbers](decisions.md) |
-| **Default food settings** | Quick count already remembers what you typed last time. It'd be a whole settings section to save nobody any time |
-| **Themes, logos, custom invites** | That's Partiful's job, and they're good at it |
-| **Badges for low waste** | It'd nudge people to order less, and someone would go hungry for a badge |
-| **A chat assistant** | You'd be typing a question to get a number that's already on the screen |
+| Count remembered events for less | It sounded obviously right, so I nearly just built it. Then I ran 4,000 invented groups first. It only helped when people's memories were off by around 30%, and made things slightly worse otherwise. [The numbers](decisions.md) |
+| Default food settings | Quick count already remembers what you typed last time. It'd be a whole settings section to save nobody any time |
+| Themes, logos, custom invites | That's Partiful's job, and they're good at it |
+| Badges for low waste | It'd nudge people to order less, and someone would go hungry for a badge |
+| A chat assistant | You'd be typing a question to get a number that's already on the screen |
 
-My test for new ideas: **does it help someone place this order, or learn for the next one?** If it's neither, it's a no, even if it's small. Small ones are how an app with one job ends up with twelve.
+My test for new ideas: does it help someone place this order, or learn for the next one? If it's neither, it's a no, even if it's small. Small ones are how an app with one job ends up with twelve.
 
 ## Shortcuts I'm still paying for
 

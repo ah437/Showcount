@@ -1,8 +1,8 @@
-[Docs](README.md) / **Design**
+[Docs](README.md) / Design
 
 # Design
 
-**The idea:** you should know what to order before you've decided whether you trust the app.
+The idea: you should know what to order before you've decided whether you trust the app.
 
 ## The path
 
@@ -46,10 +46,10 @@ Most of the night happens standing up, so every screen has to work one-handed.
 
 ## Small things I'm happy with
 
-- **Red means one thing:** someone goes without. It's never used for anything else.
-- **The slider's in plates.** "One person going without is as bad as wasting 3 plates" is easier to argue with than "risk tolerance: medium".
-- **The quiet way out for guests.** "No, give mine away" is something you'd happily tap. "Decline" isn't.
-- **Hints wait for a pattern,** and tell you why they've turned up.
+- Red means one thing: someone goes without. It's never used for anything else.
+- The slider's in plates. "One person going without is as bad as wasting 3 plates" is easier to argue with than "risk tolerance: medium".
+- The quiet way out for guests. "No, give mine away" is something you'd happily tap. "Decline" isn't.
+- Hints wait for a pattern, and tell you why they've turned up.
 
 ## For everyone
 

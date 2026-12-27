@@ -1,10 +1,10 @@
-[Docs](README.md) / **Running it**
+[Docs](README.md) / Running it
 
 # Running it
 
 How the hosted version gets looked after. The browser version has no server, so there's nothing to fall over.
 
-**Nobody's using it yet.** This is here so the first five clubs don't have to find the problems for me.
+Nobody's using it yet. This is here so the first five clubs don't have to find the problems for me.
 
 ## What people can count on
 
@@ -16,7 +16,7 @@ How the hosted version gets looked after. The browser version has no server, so 
 
 99.5% allows about three and a half hours of trouble a month. That's right for a pizza order. It'd be wrong for a hospital.
 
-**Where it stands:** I ran 20 made-up groups at once against a real Postgres server on a two-core machine. All 1,440 requests worked, half in under 45 ms and 95 in 100 in under 67 ms. That's a quick check on one machine, not a promise about yours.
+Where it stands: I ran 20 made-up groups at once against a real Postgres server on a two-core machine. All 1,440 requests worked, half in under 45 ms and 95 in 100 in under 67 ms. That's a quick check on one machine, not a promise about yours.
 
 ## What depends on what
 
@@ -37,27 +37,27 @@ flowchart LR
 
 Dark is the longest path. If the conversations slip a week, everything after them does too. Switching the website on takes five minutes and people can't try the app until it's done, so it goes first.
 
-**Depends on someone else:** a person willing to share a guest list, a club with an event in January, and Luma and Partiful not changing their files.
+Depends on someone else: a person willing to share a guest list, a club with an event in January, and Luma and Partiful not changing their files.
 
 ## When something breaks
 
 | | What it looks like | How fast | Example |
 |---|---|---|---|
-| **P1** | Someone could go hungry, or data's lost | Drop everything | A no counted as a yes |
-| **P2** | Someone can't finish, and there's no way round | This week | Lost organizer link |
-| **P3** | Annoying, but you get there | Next sprint | "Sounds good" read as a maybe |
-| **P4** | Looks wrong | When I'm nearby | A label wraps badly |
+| P1 | Someone could go hungry, or data's lost | Drop everything | A no counted as a yes |
+| P2 | Someone can't finish, and there's no way round | This week | Lost organizer link |
+| P3 | Annoying, but you get there | Next sprint | "Sounds good" read as a maybe |
+| P4 | Looks wrong | When I'm nearby | A label wraps badly |
 
 New reports go into [their own queue](https://github.com/ah437/Showcount/issues?q=is%3Aopen+label%3A%22needs+triage%22), apart from planned work. Twice a week I go through it: can I make it happen, how bad is it, now or later? Then the label comes off. P1s don't wait for that.
 
-**In the moment:**
+In the moment:
 
 1. Turn off anything new: `ROLLOUT=slider_hint=0`, and restart.
 2. Still broken? Put the last version back.
 3. Tell people what's wrong and what to do meanwhile. "Order for everyone who said yes" is always a safe answer.
 4. Then work out why.
 
-**Afterwards:** what happened, why nothing caught it, and one change so it can't happen the same way. The [list reader bug](sprint-3.md#retro) is the one I've done so far.
+Afterwards: what happened, why nothing caught it, and one change so it can't happen the same way. The [list reader bug](sprint-3.md#retro) is the one I've done so far.
 
 ## Practice runs
 
@@ -65,9 +65,9 @@ I tried these before needing them.
 
 | | What happened |
 |---|---|
-| **Restore a backup** | Worked. 80 groups and 6,211 guests came back with the same scores. That was on my machine, so it still has to be done [on the real host](https://github.com/ah437/Showcount/issues) |
-| **Go back one version** | Worked. The older version starts fine on the newer database |
-| **Go back to before sprint 3** | **Didn't start.** Sprint 3 added a column to the scoring view, and Postgres won't take one away. Run `DROP VIEW event_score CASCADE;` first and it's fine. The view gets rebuilt when the app starts, so no data's lost. Run `db/reports.sql` again after |
+| Restore a backup | Worked. 80 groups and 6,211 guests came back with the same scores. That was on my machine, so it still has to be done [on the real host](https://github.com/ah437/Showcount/issues) |
+| Go back one version | Worked. The older version starts fine on the newer database |
+| Go back to before sprint 3 | Didn't start. Sprint 3 added a column to the scoring view, and Postgres won't take one away. Run `DROP VIEW event_score CASCADE;` first and it's fine. The view gets rebuilt when the app starts, so no data's lost. Run `db/reports.sql` again after |
 
 ```bash
 pg_dump -Fc "$DATABASE_URL" -f showcount.dump          # back up
@@ -80,9 +80,9 @@ Three tools, three different questions.
 
 | | Question | Who sees it |
 |---|---|---|
-| **Product health**, in the app | Is it working for people? | Whoever runs it |
-| **Metabase** | Anything I didn't think to ask in advance | Whoever runs it, without touching the real tables |
-| **Amplitude** | Which step do people get stuck on? | Whoever runs it. **Off unless you turn it on** |
+| Product health, in the app | Is it working for people? | Whoever runs it |
+| Metabase | Anything I didn't think to ask in advance | Whoever runs it, without touching the real tables |
+| Amplitude | Which step do people get stuck on? | Whoever runs it. Off unless you turn it on |
 
 ### Metabase
 

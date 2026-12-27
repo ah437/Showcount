@@ -1,10 +1,10 @@
-[Docs](README.md) / **Product**
+[Docs](README.md) / Product
 
 # Product
 
-**Where I'd like this to end up:** nobody guesses how much food to order, and nobody throws out six pizzas.
+Where I'd like this to end up: nobody guesses how much food to order, and nobody throws out six pizzas.
 
-**What Showcount does about it:** turns a list of yeses into an order, using what your own crowd has done before.
+What Showcount does about it: turns a list of yeses into an order, using what your own crowd has done before.
 
 ## The problem
 
@@ -18,10 +18,10 @@ If you're feeding people at a free event, you have to give someone a number a da
 
 | | Why them, or why not |
 |---|---|
-| **Student clubs: first** | Lots of free events, the same crowd each time, and the person ordering is the person using the app |
-| **Meetup hosts: next** | Same problem, but someone else pays, so they need a number they can defend |
-| **Campus catering: maybe later** | They order every day and might pay. They also have systems already |
-| **Weddings, conferences: no** | People show up differently, and there's far more at stake |
+| Student clubs: first | Lots of free events, the same crowd each time, and the person ordering is the person using the app |
+| Meetup hosts: next | Same problem, but someone else pays, so they need a number they can defend |
+| Campus catering: maybe later | They order every day and might pay. They also have systems already |
+| Weddings, conferences: no | People show up differently, and there's far more at stake |
 
 Clubs come first because of the "same crowd each time" part. The forecast gets good by learning one group's habits, so a one-off event is where it's weakest.
 
@@ -31,15 +31,15 @@ From public pages in December 2026. I haven't used most of these, so "didn't fin
 
 | | What it's good at | What I didn't find |
 |---|---|---|
-| **Luma, Partiful** | Invites people like getting. Both export guest lists with [check-ins](https://help.luma.com/p/download-guest-csv) [included](https://help.partiful.com/hc/en-us/articles/37684826077595-How-can-I-check-in-guests-for-my-event) | Any help with how much to order |
-| **[Vantage](https://vantageevents.app/)** | A full event platform. Says it forecasts attendance within 3% | Turning that into an order |
-| **[Who's In](https://whos-in.app/tools/attendance-predictor), [Ticket Fairy](https://www.ticketfairy.com/tools/no-show-rate-estimator)** | Quick no-show calculators | Any memory of your own events |
-| **[Evant](https://www.evant.app/rsvp-calculator)** | Clear and simple: expected turnout plus 10% | A buffer that depends on you |
-| **A spreadsheet** | It's right there, and it's free | Knowing how unsure to be |
+| Luma, Partiful | Invites people like getting. Both export guest lists with [check-ins](https://help.luma.com/p/download-guest-csv) [included](https://help.partiful.com/hc/en-us/articles/37684826077595-How-can-I-check-in-guests-for-my-event) | Any help with how much to order |
+| [Vantage](https://vantageevents.app/) | A full event platform. Says it forecasts attendance within 3% | Turning that into an order |
+| [Who's In](https://whos-in.app/tools/attendance-predictor), [Ticket Fairy](https://www.ticketfairy.com/tools/no-show-rate-estimator) | Quick no-show calculators | Any memory of your own events |
+| [Evant](https://www.evant.app/rsvp-calculator) | Clear and simple: expected turnout plus 10% | A buffer that depends on you |
+| A spreadsheet | It's right there, and it's free | Knowing how unsure to be |
 
 Guessing turnout isn't new. The gap is the step after: one order to place, and two ways to be wrong that aren't equally bad.
 
-So that's the position. **Keep your RSVP tool. Showcount is what you open when it's time to order.**
+So that's the position. Keep your RSVP tool. Showcount is what you open when it's time to order.
 
 ## How many people is that?
 
@@ -49,8 +49,8 @@ I counted what I could look up instead of quoting a giant "events industry" numb
 |---|---:|---|
 | Student groups at U of T Mississauga, 2025-26 | 254 | [Counted by the university](https://governingcouncil.utoronto.ca/media/32927) |
 | Student groups at U of T Scarborough | about 306 | Worked out from [8,874 members, 29 per group on average](https://governingcouncil.utoronto.ca/media/32829) |
-| That run free events with food | 280 | **My guess:** half |
-| Orders a year | about 1,120 | **My guess:** four each |
+| That run free events with food | 280 | My guess: half |
+| Orders a year | about 1,120 | My guess: four each |
 
 Two campuses is plenty to learn from. It's nowhere near enough to be a business, and I'd rather know that now.
 
@@ -62,7 +62,7 @@ If anyone pays, I'd guess it's people who feed crowds every week. The simple ver
 
 ## How it could spread
 
-People ordering for a club rarely decide alone. So quick count has a **Copy a link to this** button: send it to your treasurer, they see the same numbers, and they can change them without changing yours.
+People ordering for a club rarely decide alone. So quick count has a Copy a link to this button: send it to your treasurer, they see the same numbers, and they can change them without changing yours.
 
 <img src="images/share.gif" alt="Copying a link to a quick count, opening it as someone else, and changing a number" width="100%">
 
@@ -70,7 +70,7 @@ That's the whole growth plan for now. If people don't share it on their own, a r
 
 ## Goals for the next three months
 
-**Find out if this is a real problem, and if the app helps.**
+Find out if this is a real problem, and if the app helps.
 
 | | Now | Goal |
 |---|---:|---:|

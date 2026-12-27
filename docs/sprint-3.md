@@ -1,4 +1,4 @@
-[Docs](README.md) / **Sprint 3**
+[Docs](README.md) / Sprint 3
 
 # Sprint 3
 
@@ -6,7 +6,7 @@ The work, the bugs, the tests and the changes of plan here are real, and you can
 
 ## The goal
 
-> **If the order was wrong, you can say so, and the next one gets better. And you never lose your history.**
+> If the order was wrong, you can say so, and the next one gets better. And you never lose your history.
 
 Before this, Showcount could tell you twelve plates were left over. It couldn't tell whether you minded.
 
@@ -27,12 +27,12 @@ Left out: reminders, two organizers, Luma connection.
 
 ## Two stories, up close
 
-**"Did it feel right?"** As an organizer, I can say how the amount felt, so the app learns what I care about and not only who came.
+"Did it feel right?" As an organizer, I can say how the amount felt, so the app learns what I care about and not only who came.
 
 - *Given* an event I've just closed, *when* I pick Too little, About right or Too much, *then* it's saved, and I can change it.
 - *Given* an event that's still open, *then* I'm not asked.
 
-**The hint.** As an organizer whose orders keep feeling wrong, I'm offered a better slider setting.
+The hint. As an organizer whose orders keep feeling wrong, I'm offered a better slider setting.
 
 - *Given* my last two orders both felt like too much, *then* I'm offered a lower setting and told why.
 - *Given* one felt too big and one too small, *then* I'm not. One night isn't a pattern.
@@ -55,16 +55,16 @@ That third line wasn't there at the start. See Thursday.
 
 | | Plan | What happened |
 |---|---|---|
-| **Mon** | Remembered events | Ran a simulation before building. **It didn't help. Dropped it** |
-| **Tue** | How it felt | Done |
-| **Wed, Thu** | The hint | Worked, then kept going. Take "2" and it offered "1". Two nights of leftovers could've talked someone into running out. Now it goes quiet once you've moved |
-| **Fri** | Backup | Done. A damaged file gave a wall of code as the error. Now it says nothing was changed |
-| **Mon** | Share a count | Done |
-| **Mon, Tue** | Clean up | Tested the list reader on messy lines for the first time. **It was counting "can't, sorry" as a yes.** Stopped everything else |
-| **Wed, Thu** | Product health | Done. Two bugs on the way: text too pale to read on the dark squares, and "Invalid Date" down the whole table |
-| **Fri** | Review and retro | |
+| Mon | Remembered events | Ran a simulation before building. It didn't help. Dropped it |
+| Tue | How it felt | Done |
+| Wed, Thu | The hint | Worked, then kept going. Take "2" and it offered "1". Two nights of leftovers could've talked someone into running out. Now it goes quiet once you've moved |
+| Fri | Backup | Done. A damaged file gave a wall of code as the error. Now it says nothing was changed |
+| Mon | Share a count | Done |
+| Mon, Tue | Clean up | Tested the list reader on messy lines for the first time. It was counting "can't, sorry" as a yes. Stopped everything else |
+| Wed, Thu | Product health | Done. Two bugs on the way: text too pale to read on the dark squares, and "Invalid Date" down the whole table |
+| Fri | Review and retro | |
 
-**The board, halfway through that calendar:**
+The board, halfway through that calendar:
 
 | To do | Doing | Checking | Done | Dropped |
 |---|---|---|---|---|
@@ -78,22 +78,22 @@ One thing in "Doing" at a time. When the list reader broke, it took that spot an
 
 | | |
 |---|---|
-| **Did it meet the goal?** | Yes in the app: rate two orders, get a hint, and your history survives a new laptop. Whether hints lead to better orders, I can't know without real groups |
-| **Finished** | 5 of the 6, plus one emergency |
-| **Dropped** | 1, on purpose |
-| **The best thing in it** | Not a feature. It's that a no doesn't get a pizza any more |
+| Did it meet the goal? | Yes in the app: rate two orders, get a hint, and your history survives a new laptop. Whether hints lead to better orders, I can't know without real groups |
+| Finished | 5 of the 6, plus one emergency |
+| Dropped | 1, on purpose |
+| The best thing in it | Not a feature. It's that a no doesn't get a pizza any more |
 
 ## Retro
 
-**Went well**
+Went well
 - Testing the "obvious" idea before building it. It would've gone in, and made most forecasts a little worse.
 - Leaving three days free. The list bug would've sunk a full plan.
 
-**Didn't**
+Didn't
 - The list reader had been wrong since it was built. It had tests, but I'd only tested tidy lists that I made up.
 - "Invalid Date" got past every test, because they checked the table was there and not what it said. I found it by looking.
 
-**Doing differently**
+Doing differently
 
 | | Where it stands |
 |---|---|

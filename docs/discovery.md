@@ -1,8 +1,8 @@
-[Docs](README.md) / **Discovery**
+[Docs](README.md) / Discovery
 
 # Discovery
 
-**I've had early chats, but no structured interviews yet.** Apart from those chats, everything here is from published sources, or it's a guess with a label on it. This page is mostly about finding out.
+I've had early chats, but no structured interviews yet. Apart from those chats, everything here is from published sources, or it's a guess with a label on it. This page is mostly about finding out.
 
 ## What I heard first
 
@@ -34,11 +34,11 @@ It's not "predict attendance". Nobody lies awake over attendance. They worry abo
 
 | | What happens | Where it hurts | What Showcount does |
 |---|---|---|---|
-| **Two weeks out** | Posts a link in the chat | It doesn't yet | Nothing. Keep your tool |
-| **Two days out** | "Still coming??" | Three thumbs up out of 42 | One question per guest, one tap |
-| **Order time** | Picks a number | **The worst part.** No good way to choose | A range, an order, the odds |
-| **At the door** | Food, music, hellos | Nobody's counting | Tap a name, or type one total later |
-| **After** | "I think it went fine?" | Next time starts from zero | A score, and a tighter range |
+| Two weeks out | Posts a link in the chat | It doesn't yet | Nothing. Keep your tool |
+| Two days out | "Still coming??" | Three thumbs up out of 42 | One question per guest, one tap |
+| Order time | Picks a number | The worst part. No good way to choose | A range, an order, the odds |
+| At the door | Food, music, hellos | Nobody's counting | Tap a name, or type one total later |
+| After | "I think it went fine?" | Next time starts from zero | A score, and a tighter range |
 
 ## Ways I could help
 
@@ -67,11 +67,11 @@ Sorted by how much trouble I'm in if it's wrong.
 
 | I'm assuming | How sure | Cheapest way to check |
 |---|---|---|
-| Wasting food, or running out, bothers people enough to change what they do | **Not very** | Six conversations |
-| They'll order less than the number of yeses if the reason is clear | **Not very** | Show five people the first screen and ask what they'd order |
+| Wasting food, or running out, bothers people enough to change what they do | Not very | Six conversations |
+| They'll order less than the number of yeses if the reason is clear | Not very | Show five people the first screen and ask what they'd order |
 | They'll say how many came, after the event | Half | One real event. Did they do it without a nudge? |
 | Luma and Partiful files look the way their help pages say | Half | Ask for one real file, names removed |
-| People remember old turnouts well enough to help | Fairly | **Checked by simulation.** Fine, unless they're off by around 30% |
+| People remember old turnouts well enough to help | Fairly | Checked by simulation. Fine, unless they're off by around 30% |
 | Guests will answer one question | Fairly | The A/B test counts silence as a miss |
 
 The two I'm least sure of are at the top, and no amount of code will settle them.
@@ -98,9 +98,9 @@ I won't ask "would you use this?" People say yes to be nice. That's the whole pr
 | 5 | | | | | |
 | 6 | | | | | |
 
-**Then a short survey,** only if the conversations point the same way. Four questions, all about the last event and not events in general: how many said yes, how many you ordered for, how many came, and what you did with what was left. It's for finding out how common the problem is. It can't tell me why.
+Then a short survey, only if the conversations point the same way. Four questions, all about the last event and not events in general: how many said yes, how many you ordered for, how many came, and what you did with what was left. It's for finding out how common the problem is. It can't tell me why.
 
-**After launch, one a month.** One organizer who came back, or one who didn't.
+After launch, one a month. One organizer who came back, or one who didn't.
 
 ## Five people, one phone, ten minutes
 
@@ -118,7 +118,7 @@ If two people trip on the same thing, I fix it before going on.
 
 ## One real event
 
-Something small, where running out can be fixed with a phone call. The organizer writes down **their own number first**, before they see mine.
+Something small, where running out can be fixed with a phone call. The organizer writes down their own number first, before they see mine.
 
 | | |
 |---|---|

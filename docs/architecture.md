@@ -1,4 +1,4 @@
-[Docs](README.md) / **Architecture**
+[Docs](README.md) / Architecture
 
 # Architecture
 
@@ -21,38 +21,38 @@ The forecast has to run in two places: in the browser, so the slider feels insta
 
 | | Good | Not so good | |
 |---|---|---|---|
-| **React + Fastify + Postgres, all TypeScript** | Forecast written once. Types run from the database rows to the screen. Can work with no server | Two builds to look after | **Picked** |
+| React + Fastify + Postgres, all TypeScript | Forecast written once. Types run from the database rows to the screen. Can work with no server | Two builds to look after | Picked |
 | React + FastAPI + Postgres | Python's great for stats | Forecast written twice, in two languages, waiting to disagree | No |
 | Next.js + hosted Postgres | One framework, quick to put online | Wants a server for everything, and six screens don't need server rendering | No |
 | React + Supabase | Sign-in and API for free | The rules end up spread across database policies, and nothing works offline | No |
 | No framework, SQLite (version one) | Tiny, nothing to install | Screens got hard to change safely, and the browser version needed its own storage code | Replaced |
 
-**What each piece is for**
+What each piece is for
 
 | | Why it's here |
 |---|---|
-| **TypeScript** | If a column or a rule changes, everything that used it stops compiling |
-| **React, Vite** | Lots of small bits of screen that change together as you type |
-| **Fastify, Zod** | A small, quick server. Every request is checked before a rule sees it |
-| **PostgreSQL** | The scoring is a query, so it lives next to the data |
-| **[PGlite](https://pglite.dev)** | Actual Postgres, compiled for the browser. It also means the tests need no setup |
-| **Vitest, Playwright, axe** | Rules, then real clicks, then accessibility |
-| **Metabase** (optional) | Questions I didn't think of in advance, through a login that can't see names. [Set-up](running-it.md#metabase) |
-| **Amplitude** (optional) | Where people get stuck, once there are enough of them. [What it's sent](running-it.md#amplitude) |
-| **GitHub Actions, Docker** | Every push runs the lot against a real Postgres server, and builds the image |
+| TypeScript | If a column or a rule changes, everything that used it stops compiling |
+| React, Vite | Lots of small bits of screen that change together as you type |
+| Fastify, Zod | A small, quick server. Every request is checked before a rule sees it |
+| PostgreSQL | The scoring is a query, so it lives next to the data |
+| [PGlite](https://pglite.dev) | Actual Postgres, compiled for the browser. It also means the tests need no setup |
+| Vitest, Playwright, axe | Rules, then real clicks, then accessibility |
+| Metabase (optional) | Questions I didn't think of in advance, through a login that can't see names. [Set-up](running-it.md#metabase) |
+| Amplitude (optional) | Where people get stuck, once there are enough of them. [What it's sent](running-it.md#amplitude) |
+| GitHub Actions, Docker | Every push runs the lot against a real Postgres server, and builds the image |
 
-**What I left out**
+What I left out
 
 | | Why not | When I'd add it |
 |---|---|---|
-| **Kubernetes** | One app and one database. It'd take more looking after than the thing it's looking after | Several services, or more than one server |
-| **GraphQL** | One client asking simple questions | Other people building on the API |
-| **MongoDB** | Scores come from joining orders, guests and events. That's what Postgres is for | I don't think I would |
-| **Stripe** | [Nothing's for sale](product.md#would-anyone-pay) | Someone asks how to pay |
-| **Auth0, or any sign-in** | No account is half the point | Two people need to run one group |
-| **FullStory, or any screen recording** | It would record people's guest lists | Never here. I'd sit next to someone instead |
-| **AI monitoring** | There's no AI in it | If an AI list reader [beats the bar](prd-guest-lists.md#should-ai-do-this) |
-| **Redis** | Nothing's slow | A second server, to share request limits |
+| Kubernetes | One app and one database. It'd take more looking after than the thing it's looking after | Several services, or more than one server |
+| GraphQL | One client asking simple questions | Other people building on the API |
+| MongoDB | Scores come from joining orders, guests and events. That's what Postgres is for | I don't think I would |
+| Stripe | [Nothing's for sale](product.md#would-anyone-pay) | Someone asks how to pay |
+| Auth0, or any sign-in | No account is half the point | Two people need to run one group |
+| FullStory, or any screen recording | It would record people's guest lists | Never here. I'd sit next to someone instead |
+| AI monitoring | There's no AI in it | If an AI list reader [beats the bar](prd-guest-lists.md#should-ai-do-this) |
+| Redis | Nothing's slow | A second server, to share request limits |
 
 ## Data
 
@@ -114,4 +114,4 @@ Organizers send their private key as a bearer token, and guests send theirs. Onl
 
 [`render.yaml`](../render.yaml) sets up the app and a database on Render.
 
-**Known limits:** one server's worth of request limiting, backups are up to your database host, a lost organizer link can't be recovered, and the browser version's data stays on one device unless you move a backup.
+Known limits: one server's worth of request limiting, backups are up to your database host, a lost organizer link can't be recovered, and the browser version's data stays on one device unless you move a backup.

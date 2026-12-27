@@ -6,7 +6,7 @@
 
 Showcount is a web app that helps you figure out how much food to order for a free event. You type in how many people said yes, and it estimates how many will actually come and what to order.
 
-**[Try it here](https://ah437.github.io/Showcount/)** (no account needed), or [click through an example event](https://ah437.github.io/Showcount/#x-event).
+[Try it here](https://ah437.github.io/Showcount/) (no account needed), or [click through an example event](https://ah437.github.io/Showcount/#x-event).
 
 ## Why I made it
 
@@ -28,23 +28,23 @@ If 42 people say they're coming to your club's pizza night, 42 people are not go
 
 ## Features
 
-**Past events.** Every group is different, so you can add how your old events went, even if you only roughly remember the numbers. In this example, adding two of them drops the order from 13 pizzas to 11.
+Past events. Every group is different, so you can add how your old events went, even if you only roughly remember the numbers. In this example, adding two of them drops the order from 13 pizzas to 11.
 
 <img src="docs/images/past.gif" alt="Adding two past events. The order drops from 13 pizzas to 11" width="100%">
 
-**A slider for how bad running out would be.** Running out of chips isn't a big deal, but running out of dinner is. The higher you set it, the more extra food it orders.
+A slider for how bad running out would be. Running out of chips isn't a big deal, but running out of dinner is. The higher you set it, the more extra food it orders.
 
 <img src="docs/images/slider.gif" alt="Moving the slider up and down changes how many plates are ordered" width="100%">
 
-**Guest list import.** You can paste names from a group chat or upload a file from Luma, Partiful or Google Forms. If it can't understand someone's answer, it puts them down as a maybe and shows you the line so you can fix it.
+Guest list import. You can paste names from a group chat or upload a file from Luma, Partiful or Google Forms. If it can't understand someone's answer, it puts them down as a maybe and shows you the line so you can fix it.
 
 <img src="docs/images/list.gif" alt="Pasting messy names and getting five yeses, two maybes and one no" width="100%">
 
-**Asking guests again.** The day before you order, guests can get one question asking if they're still coming. In the example this took the order from 39 plates to 30.
+Asking guests again. The day before you order, guests can get one question asking if they're still coming. In the example this took the order from 39 plates to 30.
 
 <img src="docs/images/ask.gif" alt="After guests answer, the order drops from 39 plates to 30" width="100%">
 
-**Check-in at the door.** You tap people's names as they arrive and it keeps track of how much food is left.
+Check-in at the door. You tap people's names as they arrive and it keeps track of how much food is left.
 
 <table>
 <tr>
@@ -53,11 +53,11 @@ If 42 people say they're coming to your club's pizza night, 42 people are not go
 </tr>
 </table>
 
-**A message for the restaurant.** Once you lock the order, it writes out a message you can copy, with the food split up by dietary needs.
+A message for the restaurant. Once you lock the order, it writes out a message you can copy, with the food split up by dietary needs.
 
 <img src="docs/images/order.gif" alt="Locking the order, then copying a message for the restaurant" width="100%">
 
-**Results.** After each event you can compare the prediction to who really came, and say whether the amount of food felt right.
+Results. After each event you can compare the prediction to who really came, and say whether the amount of food felt right.
 
 <img src="docs/images/results.gif" alt="The results page: past forecasts against real turnout, and the SQL behind a chart" width="100%">
 
@@ -73,16 +73,16 @@ The longer explanation is in [docs/forecast.md](docs/forecast.md).
 
 In simulations, yes. Across 2,400 made-up events, Showcount's orders cost about half as much in waste and shortages as ordering for everyone who said yes ($42 vs. $84 per event). It still came out ahead when I made groups flakier or more reliable than I'd assumed.
 
-**A made-up example:** 100 people say yes. Your last two events had 63 of 100 and 57 of 90 show up. Showcount expects around 65 people, probably between 41 and 83, and says to order 25 large pizzas instead of the 34 it would take to feed everyone.
+A made-up example: 100 people say yes. Your last two events had 63 of 100 and 57 of 90 show up. Showcount expects around 65 people, probably between 41 and 83, and says to order 25 large pizzas instead of the 34 it would take to feed everyone.
 
 The lead shrinks when turnout is much more random than I assumed, and it ran short more often than ordering for everyone. It doesn't know about things like weather or exams either, so you still have to use some judgment. The next step is testing it at a real event. The full results are in [docs/forecast.md](docs/forecast.md#does-it-work).
 
 ## Tech
 
-- **TypeScript** for everything, so the prediction code is only written once
-- **React** and **Vite** for the frontend
-- **PostgreSQL** for storing events and calculating the results
-- **Fastify** for the server, if you host it yourself
+- TypeScript for everything, so the prediction code is only written once
+- React and Vite for the frontend
+- PostgreSQL for storing events and calculating the results
+- Fastify for the server, if you host it yourself
 
 The online demo doesn't have a server. It runs Postgres inside your browser using [PGlite](https://pglite.dev), so your guest list stays on your device. You need the hosted version if you want guests to answer from their own phones.
 
